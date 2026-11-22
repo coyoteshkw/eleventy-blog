@@ -1,0 +1,6 @@
+{
+  "layout": "layouts/gallery.liquid",
+  "tags": ["gallery"],
+  "permalink": "/gallery/{{ page.fileSlug }}/"
+}
+
