@@ -1,8 +1,6 @@
 import eleventyNavigationPlugin from "@11ty/eleventy-navigation";
 import Image from "@11ty/eleventy-img";
 import { feedPlugin } from "@11ty/eleventy-plugin-rss";
-import pluginSEO from "eleventy-plugin-seo";
-import siteData from "./src/_data/site.json" with { type: "json" };
 
 export default function (eleventyConfig) {
   eleventyConfig.addPlugin(eleventyNavigationPlugin);
@@ -73,15 +71,6 @@ export default function (eleventyConfig) {
     },
   });
 
-  // SEO
-  eleventyConfig.addPlugin(pluginSEO, {
-    title: siteData.title,
-    description: siteData.description,
-    url: siteData.url,
-    author: siteData.author,
-    twitter: siteData.twitterHandle || "",
-  });
-
   // Custom filter to find articles with matching tags
   eleventyConfig.addFilter(
     "relatedPosts",
@@ -149,6 +138,9 @@ export default function (eleventyConfig) {
       return related;
     }
   );
+
+  // Google 的 JSON-LD 结构化数据,为搜索引擎提供关于页面类型的明确信息
+  eleventyConfig.addFilter("jsonify", (value) => JSON.stringify(value));
 
   return {
     dir: {

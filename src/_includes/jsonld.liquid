@@ -1,0 +1,15 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ title | jsonify }},
+  "description": {{ description | default: site.description | jsonify }},
+  "datePublished": "{{ date | date: '%Y-%m-%dT%H:%M:%S%z' }}",
+  "author": {
+    "@type": "Person",
+    "name": {{ author | default: site.author | jsonify }}
+  },
+  "url": "{{ site.url }}{{ page.url }}"
+}
+</script>
+

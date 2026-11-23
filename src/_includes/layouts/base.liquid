@@ -5,7 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ title | default: tag }} - {{ site.title }}</title>
   <meta name="description" content="{{ description | default: site.description }}">
-  {% seo %}
+  <meta name="author" content="{{ site.author }}">
+  {% comment %} robots: "noindex, nofollow"让搜索引擎尽量不收录该页面 {% endcomment %}
+  <meta name="robots" content="{{ robots | default: 'index, follow' }}">
+
+  {% comment %} 生成并输出当前页面的“规范链接”（Canonical URL），用于搜索引擎优化（SEO） {% endcomment %}
+  {%- assign siteUrl = site.url | rstrip: "/" -%}
+  {%- assign canonicalUrl = siteUrl | append: page.url %}
+  <link rel="canonical" href="{{ canonicalUrl }}">
+
+  <meta property="og:type" content="{% if tags contains 'posts' %}article{% else %}website{% endif %}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ title | default: tag }} - {{ site.title }}">
+  <meta property="og:description" content="{{ description | default: site.description }}">
+  <meta property="og:url" content="{{ canonicalUrl }}">
+  {%- assign ogImage = ogImage | default: image -%}
+  {%- if ogImage -%}
+    {%- assign ogImageFirst = ogImage | slice: 0, 1 -%}
+    {%- if ogImage contains "://" -%}
+      {%- assign ogImageUrl = ogImage -%}
+    {%- elsif ogImageFirst == "/" -%}
+      {%- assign ogImageUrl = siteUrl | append: ogImage -%}
+    {%- endif -%}
+  {%- endif %}
+  {%- if ogImageUrl %}
+  <meta property="og:image" content="{{ ogImageUrl }}">
+  {%- endif %}
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ title | default: tag }} - {{ site.title }}">
+  <meta name="twitter:description" content="{{ description | default: site.description }}">
+  <meta name="twitter:url" content="{{ canonicalUrl }}">
+  {%- if site.twitterHandle %}
+  <meta name="twitter:site" content="@{{ site.twitterHandle }}">
+  {%- endif %}
+  {%- if ogImageUrl %}
+  <meta name="twitter:image" content="{{ ogImageUrl }}">
+  {%- endif %}
   <link rel="stylesheet" href="/css/style.css">
   <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="{{ site.title }}">
 </head>
