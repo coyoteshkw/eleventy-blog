@@ -25,4 +25,20 @@ layout: layouts/base.liquid
     {% if nextPost %}<a href="{{ nextPost.url }}">{{ nextPost.data.title }} &rarr;</a>{% endif %}
   </nav>
 
+  {% assign related = collections.posts | relatedPosts: page.url, tags, 5 %}
+
+  {% if related.size > 0 %}
+  <section class="related-posts">
+    <h3>Related Articles</h3>
+    <ul>
+      {% for item in related %}
+      <li>
+        <a href="{{ item.url }}">{{ item.data.title }}</a>
+        <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%B %d, %Y' }}</time>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
 </article>

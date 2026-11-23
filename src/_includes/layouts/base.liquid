@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ title | default: tag }} - {{ site.title }}</title>
   <meta name="description" content="{{ description | default: site.description }}">
+  {% seo %}
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="{{ site.title }}">
 </head>
 <body>
   <header>
@@ -20,7 +22,8 @@
   </main>
 
   <footer>
-    <p>&copy; {{ "now" | date: "%Y" }} {{ site.title }}</p>
+    <p>&copy; {{ "now" | date: "%Y" }} {{ site.title }}. <a href="/feed.xml">RSS Feed</a></p>
+
   </footer>
 
   <script src="/js/main.js" defer></script>

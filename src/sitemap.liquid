@@ -1,0 +1,18 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {% for entry in collections.all %}
+    {% unless entry.data.draft %}
+    <url>
+      <loc>{{ site.url }}{{ entry.url }}</loc>
+      {% if entry.date %}
+      <lastmod>{{ entry.date | date: "%Y-%m-%d" }}</lastmod>
+      {% endif %}
+    </url>
+    {% endunless %}
+  {% endfor %}
+</urlset>
+

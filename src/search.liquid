@@ -1,0 +1,25 @@
+---
+title: Search
+layout: layouts/base.liquid
+eleventyNavigation:
+  key: Search
+  order: 5
+---
+<h1>Search Articles</h1>
+
+<!-- Pagefind styles and UI bundle -->
+<link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+<script src="/pagefind/pagefind-ui.js"></script>
+
+<div id="search-container"></div>
+
+<script>
+  window.addEventListener("DOMContentLoaded", () => {
+    new PagefindUI({
+      element: "#search-container",
+      showImages: false,
+      resetFilters: true
+    });
+  });
+</script>
+

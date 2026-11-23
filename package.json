@@ -6,7 +6,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "pnpm exec eleventy --serve",
-    "build": "pnpm exec eleventy"
+    "build": "pnpm exec eleventy && pnpm exec pagefind --site _site"
   },
   "keywords": [],
   "author": "",
@@ -23,6 +23,11 @@
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
     "@11ty/eleventy-img": "^7.1.1",
-    "@11ty/eleventy-navigation": "^1.0.5"
+    "@11ty/eleventy-navigation": "^1.0.5",
+    "pagefind": "^1.6.0"
+  },
+  "dependencies": {
+    "@11ty/eleventy-plugin-rss": "^3.1.0",
+    "eleventy-plugin-seo": "^0.5.2"
   }
 }

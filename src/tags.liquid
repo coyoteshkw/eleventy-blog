@@ -1,6 +1,8 @@
 ---
 layout: layouts/base.liquid
 pagination:
+  # 允许每个tag都进入collections.all，也因此可以进入sitemap.xml
+  addAllPagesToCollections: true
   data: collections.tagList
   size: 1
   alias: tag
@@ -8,10 +10,9 @@ permalink: "/tags/{{ tag | slugify }}/"
 ---
 <h1>Posts tagged &ldquo;{{ tag }}&rdquo;</h1>
 <ul>
-  {% for post in collections.posts %}
-    {% if post.data.tags contains tag %}
+  <!-- 直接获取当前 tag 对应的文章集合，且用 reversed 让最新文章排前面 -->
+  {% for post in collections[tag] reversed %}
     <li><a href="{{ post.url }}">{{ post.data.title }}</a></li>
-    {% endif %}
   {% endfor %}
 </ul>
 

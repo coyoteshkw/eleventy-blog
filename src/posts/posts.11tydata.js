@@ -3,5 +3,20 @@
 export default {
   layout: "layouts/post.liquid",
   tags: ["posts"],
-  permalink: "/blog/{{ page.fileSlug }}/",
+  eleventyComputed: {
+    permalink: (data) => {
+      // If draft is set to true in front matter, suppress page output
+      if (data.draft) {
+        return false;
+      }
+      return `/blog/${data.page.fileSlug}/`;
+    },
+    eleventyExcludeFromCollections: (data) => {
+      // If draft is true, also exclude it from all collections (feed, sitemap, listings)
+      if (data.draft) {
+        return true;
+      }
+      return data.eleventyExcludeFromCollections;
+    },
+  },
 };
