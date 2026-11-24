@@ -1,6 +1,7 @@
 import eleventyNavigationPlugin from "@11ty/eleventy-navigation";
 import Image from "@11ty/eleventy-img";
 import { feedPlugin } from "@11ty/eleventy-plugin-rss";
+import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
 
 export default function (eleventyConfig) {
   eleventyConfig.addPlugin(eleventyNavigationPlugin);
@@ -70,6 +71,9 @@ export default function (eleventyConfig) {
       },
     },
   });
+
+  // code syntax highlight
+  eleventyConfig.addPlugin(syntaxHighlight);
 
   // Custom filter to find articles with matching tags
   eleventyConfig.addFilter(
