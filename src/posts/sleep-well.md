@@ -2,15 +2,25 @@
 title: 我的睡眠记录
 ---
 
-
-## 本周睡眠记录
-
+## week48
 <div class="time-axis">
-  <span style="left: 0%;">20:00</span>
-  <span style="left: 25%;">02:00</span>
-  <span style="left: 50%;">08:00</span>
-  <span style="left: 75%;">14:00</span>
-  <span style="left: 100%;">20:00</span>
+  <div class="axis-label-spacer"></div>
+  <div class="axis-track">
+    <!-- 20:00 起点 -->
+    <span style="left: 0%;">20</span>
+    <!-- 次日 00:00 (24点) -->
+    <span style="left: 16.66%;">24</span>
+    <!-- 04:00 -->
+    <span style="left: 33.33%;">4</span>
+    <!-- 08:00 -->
+    <span style="left: 50%;">8</span>
+    <!-- 12:00 -->
+    <span style="left: 66.66%;">12</span>
+    <!-- 16:00 -->
+    <span style="left: 83.33%;">16</span>
+    <!-- 20:00 终点 -->
+    <span style="left: 100%;">20</span>
+  </div>
 </div>
 
 {% sleepBar "11/23 周一", "06:10", "14:00" %}
@@ -20,24 +30,44 @@ title: 我的睡眠记录
 {% sleepBar "11/27 周五", "01:30", "09:15" %}
 
 <style>
-/* 图表容器 */
+/* 时间轴容器 */
 .time-axis {
-  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px; /* 和 .sleep-row 的 gap 保持一致 */
+  margin-bottom: 8px;
   height: 20px;
-  margin-left: 100px; /* 留出左侧标签的宽度 */
-  margin-bottom: 10px;
-  font-size: 0.75rem;
-  color: #888;
+  
+  /* 左侧空白占位，宽度必须和 .sleep-label 的 flex-basis 完全一致 */
+  .axis-label-spacer {
+    flex: 0 0 90px;
+  }
+
+  /* 右侧刻度轨道 */
+  .axis-track {
+    flex: 1;
+    position: relative;
+  }
+
+  /* 刻度文本 */
+  .axis-track span {
+    position: absolute;
+    transform: translateX(-50%); /* 让文本中心对准网格线 */
+    font-size: 0.75rem;
+    color: #888;
+    font-family: monospace; /* 推荐用等宽字体，数字更整齐 */
+  }
+
+  /* 修正首尾的溢出问题：让起点左对齐，终点右对齐 */
+  .axis-track span:first-child {
+    transform: none; /* 撤销居中，紧贴左侧 */
+  }
+  .axis-track span:last-child {
+    transform: translateX(-100%); /* 撤销居中，紧贴右侧 */
+  }
 }
 
-.time-axis span {
-  position: absolute;
-  transform: translateX(-50%); /* 让文字居中对齐刻度线 */
-}
 
-/* 修正首尾文字的溢出问题 */
-.time-axis span:first-child { transform: translateX(0); }
-.time-axis span:last-child { transform: translateX(-100%); }
 
 /* 每一行 */
 .sleep-row {
@@ -61,9 +91,10 @@ title: 我的睡眠记录
   position: relative;
   flex: 1;
   height: 32px;
-  background-color: #1e1e24; /* 深色模式底色，浅色模式改成 #f3f4f6 */
+  background-color: #1e1e24;
   border-radius: 6px;
-  /* 背景网格线：每4小时一条细线，对应 16.66% */
+  
+  /* 画 6 等份的网格线（每 4 小时一条） */
   background-image: repeating-linear-gradient(
     to right,
     transparent,
@@ -71,7 +102,7 @@ title: 我的睡眠记录
     rgba(255, 255, 255, 0.08) calc(100% / 6 - 1px),
     rgba(255, 255, 255, 0.08) calc(100% / 6)
   );
-  overflow: hidden; /* 防溢出 */
+  overflow: hidden;
 }
 
 /* 睡眠条 */
