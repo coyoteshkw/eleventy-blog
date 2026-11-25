@@ -2,6 +2,7 @@ import eleventyNavigationPlugin from "@11ty/eleventy-navigation";
 import Image from "@11ty/eleventy-img";
 import { feedPlugin } from "@11ty/eleventy-plugin-rss";
 import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
+import { parse as csvParse } from 'csv-parse/sync';
 
 export default function (eleventyConfig) {
   eleventyConfig.addPlugin(eleventyNavigationPlugin);
@@ -14,6 +15,13 @@ export default function (eleventyConfig) {
   eleventyConfig.setLiquidOptions({
     // 将 LiquidJS 实例的默认 locale 锁定为 en-US
     locale: "en-US",
+  });
+  
+  eleventyConfig.addDataExtension('csv', (contents) => {
+    return csvParse(contents, {
+      columns: true,          // 首行作为对象的键名
+      skip_empty_lines: true, // 跳过空行
+    });
   });
 
   eleventyConfig.addAsyncShortcode(
