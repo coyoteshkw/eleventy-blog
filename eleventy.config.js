@@ -78,6 +78,8 @@ export default function (eleventyConfig) {
       // 计算睡眠时长用于提示
       const durationH = Math.floor((wakeMin - bedMin) / 60);
       const durationM = (wakeMin - bedMin) % 60;
+      // 格式化一下文本，比如 8h 15m，如果分钟为0可以只显示 8h
+      const durationText = durationM === 0 ? `${durationH}h` : `${durationH}h ${durationM}m`;
 
       return `
       <div class="sleep-row">
@@ -86,6 +88,7 @@ export default function (eleventyConfig) {
           <div class="sleep-bar"
                style="left:${left.toFixed(2)}%; width:${width.toFixed(2)}%"
                title="入睡: ${bed} | 起床: ${wake} | 时长: ${durationH}小时${durationM}分">
+               <span class="sleep-text">${durationText}</span>
           </div>
         </div>
       </div>`;

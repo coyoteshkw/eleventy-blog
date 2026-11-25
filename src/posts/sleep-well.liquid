@@ -5,20 +5,19 @@ title: 我的睡眠记录
 <div class="time-axis">
   <div class="axis-label-spacer"></div>
   <div class="axis-track">
-    <!-- 20:00 起点 -->
-    <span style="left: 0%;">20</span>
-    <!-- 次日 00:00 (24点) -->
-    <span style="left: 16.66%;">24</span>
-    <!-- 04:00 -->
+    <span style="left: 0%; transform: none;">20</span>
+    <span style="left: 8.33%;">22</span>
+    <span style="left: 16.67%;">24</span>
+    <span style="left: 25%;">2</span>
     <span style="left: 33.33%;">4</span>
-    <!-- 08:00 -->
+    <span style="left: 41.67%;">6</span>
     <span style="left: 50%;">8</span>
-    <!-- 12:00 -->
-    <span style="left: 66.66%;">12</span>
-    <!-- 16:00 -->
+    <span style="left: 58.33%;">10</span>
+    <span style="left: 66.67%;">12</span>
+    <span style="left: 75%;">14</span>
     <span style="left: 83.33%;">16</span>
-    <!-- 20:00 终点 -->
-    <span style="left: 100%;">20</span>
+    <span style="left: 91.67%;">18</span>
+    <span style="left: 100%; transform: translateX(-100%);">20</span>
   </div>
 </div>
 
@@ -124,11 +123,32 @@ title: 我的睡眠记录
   box-shadow: 0 2px 4px rgba(0,0,0,0.2);
   /* 确保宽度哪怕极短也能看见圆角 */
   min-width: 2px; 
+  
+  /* 睡眠条内部文字 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; /* 超出柱子的部分隐藏 */
+  
 }
 
 .sleep-bar:hover {
   filter: brightness(1.2);
   transform: scaleY(1.05);
+}
+
+/* 睡眠条内部文字样式 */
+.sleep-text {
+  font-size: 0.75rem;
+  color: #ffffff;
+  font-weight: 600;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  padding: 0 6px;
+  white-space: nowrap; /* 绝对不换行 */
+  text-overflow: ellipsis; /* 如果空间极度不够，显示省略号 */
+  pointer-events: none; /* 让鼠标事件穿透到柱子上，保证 hover 效果正常 */
+  /* 加一点文字阴影，防止在浅色背景的柱子上看不清 */
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3); 
 }
 
 /* 浅色模式适配 */
@@ -144,5 +164,10 @@ title: 我的睡眠记录
   }
   .sleep-label { color: #64748b; }
   .time-axis { color: #64748b; }
+  .sleep-text {
+    color: #ffffff;
+    /* 浅色模式下渐变色较深，白色文字依然适用，可以稍微加深阴影 */
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+  }
 }
 </style>
