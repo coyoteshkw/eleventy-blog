@@ -41,6 +41,49 @@ export default function (eleventyConfig) {
     }
   );
 
+  eleventyConfig.addShortcode(
+    "sleepBar",
+    function (label, bed, wake, anchorHour = 20) {
+      const timeToMin = (t) => {
+        const [h, m] = t.split(":").map(Number);
+        return h * 60 + m;
+      };
+
+      const anchorMin = anchorHour * 60;
+      let bedMin = timeToMin(bed);
+      let wakeMin = timeToMin(wake);
+
+      // 1. 如果入睡时间小于锚点(20:00)，说明是次日凌晨入睡，加一天
+      if (bedMin < anchorMin) {
+        bedMin += 1440;
+      }
+
+      // 2. 如果起床时间小于入睡时间，说明起床跨天了，加一天
+      if (wakeMin < bedMin) {
+        wakeMin += 1440;
+      }
+
+      // 3. 计算偏移量和宽度（总时长1440分钟）
+      const left = ((bedMin - anchorMin) / 1440) * 100;
+      const width = ((wakeMin - bedMin) / 1440) * 100;
+
+      // 计算睡眠时长用于提示
+      const durationH = Math.floor((wakeMin - bedMin) / 60);
+      const durationM = (wakeMin - bedMin) % 60;
+
+      return `
+      <div class="sleep-row">
+        <span class="sleep-label">${label}</span>
+        <div class="sleep-track">
+          <div class="sleep-bar"
+               style="left:${left.toFixed(2)}%; width:${width.toFixed(2)}%"
+               title="入睡: ${bed} | 起床: ${wake} | 时长: ${durationH}小时${durationM}分">
+          </div>
+        </div>
+      </div>`;
+    }
+  );
+
   eleventyConfig.addCollection("tagList", function (collectionApi) {
     const tagSet = new Set();
     collectionApi.getAll().forEach((item) => {
