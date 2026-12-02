@@ -42,14 +42,16 @@
   {%- if ogImageUrl %}
   <meta name="twitter:image" content="{{ ogImageUrl }}">
   {%- endif %}
+  <link rel="stylesheet" href="/css/normalize.css">
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/kodiak.css">
   {% comment %} for code highlight {% endcomment %}
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism-themes/1.9.0/prism-material-light.css" media="(prefers-color-scheme: light)">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism-themes/1.9.0/prism-material-dark.min.css" media="(prefers-color-scheme: dark)">
   {% comment %} rss {% endcomment %}
   <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="{{ site.title }}">
 </head>
-<body>
+<body class="{{ class_name | default: '' }}">
   <header>
     <a href="/" class="site-title">{{ site.title }}</a>
     <nav>
