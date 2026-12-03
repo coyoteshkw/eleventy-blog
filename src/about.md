@@ -1,0 +1,100 @@
+---
+title: About
+description: "A bit about me and this blog."
+layout: layouts/base.liquid
+eleventyNavigation:
+  key: About
+  order: 3
+---
+<h1>About</h1>
+
+Hi, I'm Coyotec.
+
+你好，我是萨查
+
+这里是我的个人记录，编程学习，折腾，游戏，什么都有。一个普通人的碎碎念，也许对你有帮助，也许没有
+
+我写作是因为即使我写的粗糙，不完美，但是它有其意义，也是我的生活记录
+
+你可以通过导航栏访问我的[周记](https://weekly.coyoteshkw.com)
+
+我在叙述上更偏向经验/实践而非理论，如果我说错了，就像每个人都会犯错一样，欢迎指正！我会经常重看和修订自己的文章
+
+Nice to meet ya.
+
+## Not By AI
+
+<!-- 块级元素可以抵消在md中写空行带来的影响 -->
+<div>
+<a
+  href="<https://notbyai.fyi>"
+  target="_blank"
+  rel="noopener noreferrer"
+  class="notbyai-badge mt-3 inline-block"
+  title="Written by Human, Not by AI"
+>
+  <img
+    src="/assets/icons/Written-By-Human-Not-By-AI-Badge-white.svg"
+    alt="Written by Human, Not by AI"
+    class="notbyai-badge-light h-10 w-auto border-none rounded-none mt-0 mb-0"
+  />
+  <img
+    src="/assets/icons/Written-By-Human-Not-By-AI-Badge-black.svg"
+    alt="Written by Human, Not by AI"
+    class="notbyai-badge-dark h-10 w-auto border-none rounded-none mt-0 mb-0"
+  />
+</a>
+</div>
+
+写作为了记录，为了留下什么，我希望它们就算笨拙也有温度
+
+承诺至少90%的内容由人工撰写，和你书面交流的是真实的人
+
+## Theme
+
+本站的基础样式来源于 [kodiak](https://robertbirming.com/kodiak-bear-blog-theme/) 主题，感谢Robert的慷慨
+
+我自己做了一些微小的修改让博客更易读易用且来贴合我的喜好
+
+## Tools
+
+我喜欢尝试各种各样的软件，钟爱简洁快速的小工具
+
+<u>Vim爱好者</u>，但中庸，在VSCode/Zed/浏览器里使用Vim插件也很棒！
+
+以下排名按照近期使用频率
+
+- **编辑器**：Neovim、Zed、VSCode
+- **终端**：Kitty、Ghostty、WezTerm
+- **系统**：MacOS10、ALibaba Linux(服务器)、Windows 11、openSUSE(曾长期使用)、Arch Linux(感觉终有一天会再用)
+- **笔记**：Neovim、MarkEdit、SilverBullet、files.md、Obsidian、Notion、Typora、Vimwiki
+- **邮件**：QQ Mail、Proton Mail、Gmail
+- **密码管理**：Proton Pass、BitWarden
+- **图床**：Cloudfalre ImgBed、腾讯云OSS
+
+## coyoteshkw.com?
+
+你可以把网站的域名拼成`coyotes(郊狼)` - `h(ac)k(er)` - `w(olf)`
+
+我知道这串名字翻译过来也很奇怪，不过它们其实是我曾用名的组合，以英文的方式念出来的话，还挺好记的🤪
+
+## License
+
+如未特别注明，本站所有内容采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 协议，转载请注明出处
+
+## Contact
+
+如果你有什么想法，评论区说就可以了！如果想和我联系，也可以通过这个邮箱：
+
+Email: [coyoteshkw艾特proton.me](mailto:coyoteshkw艾特proton.me)
+
+## A little more?
+
+我目前居住在湖南，想要成为程序员，是一名**基督徒**。喜欢搞鼓电脑上的各种软件、打游戏、看足球新闻但从未踢过球
+
+网上冲浪多年，但由于我的信仰，我会把一切收束到我认为在理念上正确的位置，这很无趣但很必要，我认识有着各种观念的人，但最终我是我，在痛苦挣扎，在恶里游泳，可是祂就立在那里，我当初那样发誓了
+
+![image.png](https://img.055933.xyz/file/1794564189168_image.png)
+
+我曾经在博客上有包袱，但从这一刻起没有了，因为我希望分享我的生活的更多地方，这是我的博客不是我的求职本儿，当然不会全部写出来，嘛，因为写文章很累啊
+

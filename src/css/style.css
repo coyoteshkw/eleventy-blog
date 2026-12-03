@@ -31,3 +31,28 @@ img, picture {
   height: auto;
   display: block; /* 推荐加上，可以消除图片底部的基线空隙 */
 }
+
+/* ---- Not By AI 徽章：白日显示 white 版本，深色模式显示 black 版本 ---- */
+.notbyai-badge-light {
+  display: inline-block;
+  border-radius: 0;
+}
+.notbyai-badge-dark {
+  display: none;
+  border-radius: 0;
+}
+/* [data-theme="dark"] .notbyai-badge-light {
+  display: none;
+}
+[data-theme="dark"] .notbyai-badge-dark {
+  display: inline-block;
+} */
+
+@media (prefers-color-scheme: dark) {
+  .notbyai-badge-light {
+    display: none;
+  }
+  .notbyai-badge-dark {
+    display: inline-block;
+  }
+}

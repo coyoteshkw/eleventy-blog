@@ -9,9 +9,10 @@ eleventyNavigation:
 <ul class="blog-posts">
   {% assign posts = collections.posts | reverse %}
   {% for post in posts %}
-    <li><a href="{{ post.url }}">{{ post.data.title }}</a>
-    <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%B %d, %Y' }}</time>
-</li>
+    <li>
+      <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%d %b %Y' }}</time>
+      <a href="{{ post.url }}">{{ post.data.title }}</a>
+    </li>
   {% endfor %}
 </ul>
 
