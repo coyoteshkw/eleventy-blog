@@ -6,6 +6,16 @@ eleventyNavigation:
   order: 2
 ---
 <h1>Blog</h1>
+
+{% if collections.categoryList.size > 0 %}
+<nav class="category-nav">
+  <a href="/blog/">全部</a>
+  {% for cat in collections.categoryList %}
+    <a href="/category/{{ cat | url_encode }}/">{{ cat }}</a>
+  {% endfor %}
+</nav>
+{% endif %}
+  
 <ul class="blog-posts">
   {% assign posts = collections.posts | reverse %}
   {% for post in posts %}

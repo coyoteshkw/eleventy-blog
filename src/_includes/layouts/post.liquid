@@ -11,7 +11,7 @@ layout: layouts/base.liquid
   <ul class="post-tags">
     {% for t in tags %}
       {% unless t == "posts" %}
-      <li><a href="/tags/{{ t | slugify }}/">{{ t }}</a></li>
+      <li><a href="/tags/{{ t | downcase }}/">{{ t }}</a></li>
       {% endunless %}
     {% endfor %}
   </ul>

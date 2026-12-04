@@ -1,5 +1,6 @@
 ---
 title: gallery test
+category: 随笔
 ---
 
 <!-- <div class="gallery">

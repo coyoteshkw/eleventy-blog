@@ -97,15 +97,52 @@ export default function (eleventyConfig) {
   );
 
   eleventyConfig.addCollection("tagList", function (collectionApi) {
-    const tagSet = new Set();
+    const tagMap = new Map(); // key: 小写, value: { name, posts }
     collectionApi.getAll().forEach((item) => {
-      (item.data.tags || []).forEach((tag) => tagSet.add(tag));
+      (item.data.tags || []).forEach((tag) => {
+        const key = String(tag).toLowerCase();
+        // 保留第一次出现时的原始写法用于显示，key是小写处理过的tag名，name是未经处理的tag名
+       if (!tagMap.has(key)) tagMap.set(key, { name: tag, posts: [] });
+       // 把当前文章放进标签里
+       tagMap.get(key).posts.push(item);
+      });
     });
 
     // Structural tags that shouldn't show up as browsable categories
-    ["posts", "gallery", "all", "nav"].forEach((tag) => tagSet.delete(tag));
+    ["posts", "gallery", "all", "nav"].forEach((tag) => tagMap.delete(tag));
 
-    return [...tagSet];
+    return [...tagMap.values()];
+  });
+  
+  // 自动收集所有出现过的 category，生成一个分类列表集合
+  eleventyConfig.addCollection("categoryList", function(collectionApi) {
+    const categories = new Set();
+    collectionApi.getAll().forEach(item => {
+      const category = item.data.category;
+      if (category) {
+        // 兼容单个分类和数组分类
+        [category].flat().forEach(c => categories.add(c));
+      }
+    });
+    return Array.from(categories).sort(); // 返回排序后的分类名数组
+  });
+
+  // 为每个具体的 category 自动生成对应的集合
+  // 注意：这里无法在 addCollection 里循环创建多个集合（API 限制），
+  // 但可以创建一个“以分类名为键”的超级集合，供模板中按需查询。
+  // eleventy.config.js
+  eleventyConfig.addCollection("postsByCategory", function(collectionApi) {
+    const map = Object.create(null); // 避免原型链污染，且能被 Liquid 当哈希访问
+    collectionApi.getAll().forEach(item => {
+      const category = item.data.category;
+      if (category) {
+        [category].flat().forEach(c => {
+          if (!map[c]) map[c] = [];
+          map[c].push(item);
+        });
+      }
+    });
+    return map;
   });
 
   // Register the RSS/Atom feed plugin
