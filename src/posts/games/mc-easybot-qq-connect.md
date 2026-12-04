@@ -1,0 +1,179 @@
+---
+date: 2026-06-29T01:29:20.000+08:00
+title: Minecraft群服互联实战
+featured: false
+draft: false
+tags:
+  - 游戏
+  - Minecraft
+description: 如何用Easybot和QQ实现群服互联
+category: 游戏
+---
+
+
+> [!NOTE]- 修订记录
+> - 2026-06-29，写了大纲
+> - 2026-07-02， 大纲细化
+
+## 需求分析
+1. 我们都是熟悉的小伙伴，因为宿舍、深夜等原因经常出现「请输入文本」的情况
+2. 可以用QQ和尚在开麦的朋友续聊，但是在玩游戏的时候经常会不注意QQ群消息，一份对话说两遍
+3. 游戏的对话无法存留到QQ，一些有趣的故事无法回忆。<Spoiler>实则是无法清算</Spoiler>
+
+<Collapse title="其实吧">
+
+**如果是大型服务器，群服互联的主要用法是防熊验证**，但是我们用不太上
+
+三个人的服务器，我熊我自己.gif
+
+![tom](https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMnRybm0wdXNqd28ydnE4YW9sMjQ3Mm4zMXRsZXNjMm1seDNxcnFhYyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/oQvpRPoB6BCyk/giphy.gif)
+
+</Collapse>
+
+## 选型
+1. 有一个MC mod就叫群服互联，但是比较老了，更新缓慢，在mcmod评论区推荐了[Easybot](https://docs.inectar.cn/docs/easybot/intro/)
+2. Easybot有优秀的文档甚至付费支持
+3. 我自己有服务器
+
+## 安装
+
+### EasyBot - 服务器端
+EasyBot文档：https://docs.inectar.cn/docs/easybot/quick_start/install_docker/
+
+使用Docker，安装本体非常迅速，文档写的很详细，不再赘述
+
+```sh
+# 安装Docker
+curl -fsSL https://linuxmirrors.cn/docker.sh | sudo bash
+# 数据挂载目录
+sudo mkdir -p /opt/easybot/{data,logs}
+sudo chmod 777 /opt/easybot/{data,logs}
+# 安装轻量版镜像，因为我的服务器也就2G大
+sudo docker pull miuxue/easybot:slim
+# 配置Docker Compose
+services:
+  easybot:
+    #image: miuxue/easybot:slim # 按照刚才下载的镜像填写
+    image: miuxue/easybot:full # 按照刚才下载的镜像填写
+    container_name: easybot
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+      - "26990:26990"
+    volumes:
+      - /opt/easybot/data:/app/appdata
+      - /opt/easybot/logs:/app/logs
+    environment:
+      - TZ=Asia/Shanghai
+# 启动
+cd /opt/easybot & sudo docker compose up -d
+# 检查数据挂载
+ls -l /opt/easybot/{data,logs}
+```
+
+他们官网的这个视频实在是太好笑了
+
+<video playsinline controls style="max-width: 100%; border-radius: 8px;">
+  <source src="https://img.055933.xyz/file/1783001934312_chrome.webm" type="video/mp4" />
+  您的浏览器不支持视频播放
+</video>
+
+
+开放防火墙对应端口(默认500)，设置密码，确认可访问。登录Token要记一下
+
+### EasyBot - mod端
+我是1.21.1 neoforge模组服，在官网下载对应版本即可
+
+<LinkCard title="EasyBot mod下载" href="https://docs.inectar.cn/docs/easybot/quick_start/plugin/mod/install_mod" image="https://img.055933.xyz/file/1783003642935_image.png"></LinkCard>
+
+### Napcat
+安装[Napcat](https://napneko.github.io/)，一个QQ机器人的坚实桥梁，“现代化的基于NTQQ的Bot协议端实现”，同样可通过Docker安装
+
+<LinkCard title="NapcatQQ" description="现代化的基于 NTQQ 的 Bot 协议端实现" href="https://napneko.github.io/" image="https://img.055933.xyz/file/1783004495289_image.png"></LinkCard>
+
+同样使用Docker安装，具体步骤在EasyBot文档中已经写了，不再赘述，我保持和EB一致，放在`/opt/napcat`下
+
+```yml
+# docker-compose.yml
+version: "3"
+services:
+  napcat:
+    environment:
+      - NAPCAT_UID=${NAPCAT_UID}
+      - NAPCAT_GID=${NAPCAT_GID}
+    ports:
+      - 3000:3000
+      - 3001:3001
+      - 6099:6099
+    container_name: napcat
+    network_mode: bridge
+    restart: always
+    image: mlikiowa/napcat-docker:latest
+```
+
+运行
+
+```sh
+NAPCAT_UID=$(id -u) NAPCAT_GID=$(id -g) docker-compose up -d
+```
+
+## 配置
+
+### Napcat
+登录配置页面需要登录密码，默认密码在Docker日志里，不会的话抓个AI教你提出来，然后牢牢记住(使用密码管理器之类)
+
+需要充当机器人的小号，不要太新最好，新号更容易被抓
+
+> [!NOTE]
+> 如果登录不上去就是被腾讯gank了，右上角重启再扫码才能登上去
+
+登录成功后侧边栏选「网络配置」，添加Websocket服务器
+
+名称随便写写，端口号填之前开放的3001，token自己设置，心跳我设置了20000
+
+![image.png](https://img.055933.xyz/file/1783086687074_image.png)
+
+### Easybot - 网页端
+侧边栏 → 连接管理 → 服务器管理 → 添加服务器
+
+这里的「身份令牌」在mc服务器端使用
+
+侧边栏 → 连接管理 → 适配器管理 → 添加Onebot11适配器
+
+设置中WebSocket地址默认为`ws://127.0.0.1/`，修改为Napcat的公网地址+端口
+
+令牌填写Napcat提供的令牌
+
+启用心跳，保持和Napcat一致
+
+### Easybot - 服务器端
+编辑`服务器根目录/config/easybot/config.json`文件，将第一个`ws`(websocket)选项改为Napcat开放端口的IP
+
+```json
+{
+  "ws": "ws://Napcat在服务器中开放的IP:60099/bridge",
+  "token": "在EB网页端创建服务器时的token",
+}
+```
+
+保存后自动重载，检查网页端有没有连接上
+
+连接完毕后，将你在Napcat登录，又绑定到EB网页端的小号加入需要通信的QQ群中
+
+回到侧边栏 → 核心设置 → 群服互通，同步选项中选择对应的服务器（这里很有迷惑性，如果你不选下面的骨架屏就会一直转，还以为是在加载）
+
+如果一切都没问题，这里应该会显示你把小号添加到的群组，根据自己的需求开启对应的同步选项即可。我希望每一条消息都同步，所以选择「全部同步」
+
+![image.png](https://img.055933.xyz/file/1783088197017_image.png)
+
+> [!WARNING]
+> 梳理：
+> - Napcat生成的令牌给EB适配器管理的网页端
+> - EB服务器管理生成的令牌给MC服务端
+> - EB适配器管理要使用Napcat的公网地址
+> - 默认不同步全部消息，要自己设置
+
+## 问题
+- 小号掉线后，必须在Napcat设置里重新启动才能登录，无法使用快速登录功能，会显示账号二维码已经过期，暂不知如何解决
+- EB在和Napcat设置心跳相同后不容易掉线，但是一旦掉了很难发现，需要检查
+- 目前测试下来前期小号被腾讯gank的概率有点高，后期会好很多，可以自己多稍微登录互动一下

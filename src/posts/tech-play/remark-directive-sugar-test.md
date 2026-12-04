@@ -1,0 +1,299 @@
+---
+date: 2026-07-04
+modDatetime: 2026-09-12T23:32:20.000+08:00
+title: 博客常用语法测试
+featured: false
+draft: false
+tags:
+- 测试
+- markdown
+category: 折腾
+description: 测试视频嵌入、图片题注等扩展 markdown 语法
+---
+
+> [!WARNING]
+> 本文部分测试用的代码块内容为AI生成，目的是快速测试功能是否可以使用并存档
+
+展示包括remark-directive-sugar插件在内的，博客会使用的多种语法
+
+## 视频嵌入
+
+### YouTube
+
+```
+::video-youtube[Astro in 100 Seconds]{#gxBkghlglTg}
+```
+
+::video-youtube[Astro in 100 Seconds]{#gxBkghlglTg}
+
+### Bilibili
+
+```
+::video-bilibili{id=BV1MC4y1c7Kv}
+```
+
+::video-bilibili{id=BV1MC4y1c7Kv}
+
+## 图片
+
+### 图片题注
+
+```
+:::image-figure[这是一张带题注的图片，支持 **Markdown** 语法。]
+![](https://images.pexels.com/photos/237272/pexels-photo-237272.jpeg)
+:::
+```
+
+:::image-figure[这是一张带题注的图片，支持 **Markdown** 语法。]
+![](https://images.pexels.com/photos/237272/pexels-photo-237272.jpeg)
+:::
+
+### 带链接的图片
+
+```
+:::image-a{href="https://github.com"}
+![GitHub](https://images.pexels.com/photos/237272/pexels-photo-237272.jpeg)
+:::
+```
+
+:::image-a{href="https://github.com"}
+![GitHub](https://images.pexels.com/photos/237272/pexels-photo-237272.jpeg)
+:::
+
+### 纯图片容器
+
+```
+:::img-div
+![](https://images.pexels.com/photos/237272/pexels-photo-237272.jpeg)
+:::
+```
+
+:::img-div
+![](https://images.pexels.com/photos/237272/pexels-photo-237272.jpeg)
+:::
+
+### 原生语法
+
+原生语法支持TailwindCSS
+
+```html
+<figure>
+  <img src="https://images.pexels.com/photos/237272/pexels-photo-237272.jpeg" class="w-1/2 mx-auto" />
+  <figcaption>这是一张带题注的图片，支持 **Markdown** 语法。</figcaption>
+</figure>
+```
+
+<figure>
+  <img src="https://images.pexels.com/photos/237272/pexels-photo-237272.jpeg" class="w-1/2 mx-auto" />
+  <figcaption>这是一张带题注的图片，支持 **Markdown** 语法。~~说实话我也不知道为什么会支持~~</figcaption>
+</figure>
+
+## 链接按钮
+
+```
+:link{#@lin-stephanie}
+```
+
+Example 1: :link{#@lin-stephanie}
+
+```
+:link{#@lin-stephanie tab=repositories}
+```
+
+Example 2: :link{#@lin-stephanie tab=repositories}
+
+```
+:link[Vite]{id=@vitejs}
+```
+
+Example 3: :link[Vite]{id=@vitejs}
+
+```
+:link[Vite]{id=@vitejs tab=org-people}
+```
+
+Example 4: :link[Vite]{id=@vitejs tab=org-people}
+
+```
+:link{#lin-stephanie/remark-directive-sugar}
+```
+
+Example 5: :link{#lin-stephanie/remark-directive-sugar}
+
+```
+:link[Astro]{id=withastro/astro}
+```
+
+Example 6: :link[Astro]{id=withastro/astro}
+
+```
+:link{#remark-directive-sugar}
+```
+
+Example 7: :link{#remark-directive-sugar}
+
+```
+:link{id=remark-directive-sugar tab=dependencies}
+```
+
+Example 8: :link{id=remark-directive-sugar tab=dependencies}
+
+```
+:link{id=https://developer.mozilla.org/en-US/docs/Web/JavaScript}
+```
+
+Example 9: :link{id=https://developer.mozilla.org/en-US/docs/Web/JavaScript}
+
+```
+:link[Google]{id=https://www.google.com/}
+```
+
+Example 10: :link[Google]{id=https://www.google.com/}
+
+```
+:link[Vite]{id=@vitejs url=https://vite.dev/}
+```
+
+Example 11: :link[Vite]{id=@vitejs url=https://vite.dev/}
+
+```
+:link[Vite]{id=@vitejs img=https://vitejs.dev/logo.svg}
+```
+
+Example 12: :link[Vite]{id=@vitejs img=https://vitejs.dev/logo.svg}
+
+## 徽标
+
+```
+:badge[New]
+```
+
+:badge[New]
+
+支持CSS
+
+```
+:badge[Success]{style="color: black; background-color: #aaf233"}
+```
+
+:badge[Success]{style="color: black; background-color: #aaf233"}
+
+```
+::github{repo="withastro/astro"}
+```
+
+## 代码
+
+### 代码高亮
+
+`// [!code highlight]`
+
+代码高亮只对部分语法生效
+
+```javascript
+function hello() {
+  console.log('这行是普通的');
+  console.log('这行会高亮显示'); // [!code highlight]
+}
+```
+
+### 代码变更
+
+`// [!code --]`
+`// [!code ++]`
+
+```javascript
+function calculate(a, b) {
+  return a + b; // [!code --]
+  return a * b; // [!code ++]
+}
+```
+
+### 无高亮语言的代码高亮
+
+必须放在顶部，不能同行，注释语法不限制
+
+```
+function process() {
+  // [!code highlight]
+  console.log('这行会高亮');
+  <!-- [!code ++] -->
+  console.log('这行也会');
+}
+```
+
+### github卡片
+
+```
+::github{repo="withastro/astro"}
+```
+
+::github{repo="withastro/astro"}
+
+::github{repo="coyoteshkw/tiddlylog"}
+
+## 注解语法
+
+### markdown拓展写法
+
+```
+:term[术语]{annotation=注解}
+```
+
+:term[术语]{annotation=注解}
+
+### mdx Astro组件写法
+
+```astro
+import Term from "@/components/Term.astro" 
+<Term annotation="这是注解内容">术语</Term>
+```
+
+
+<Term annotation="这是注解内容">术语</Term>
+
+### 组件高级写法，支持富文本
+
+Astro组件写法，必须写在同一行，中间不能换行
+
+```astro
+<Term>术语<Fragment slot="annotation">这是<b>加粗</b>注解，含 <a href="...">链接</a></Fragment></Term>
+
+这是一个 <Term>富文本术语<Fragment slot="annotation">这是<b>加粗</b> 
+ 的注解，含一个 <a href="https://example.com">链接</a> 和 <code>代码  
+ </code></Fragment></Term> 的例子。
+
+<Term>这是一个插入了图片的注解<Fragment slot="annotation">这是<img src="https://img.055933.xyz/file/1788194072560_image.png" alt="图片注解" /></Fragment></Term>
+```
+
+<Term>术语<Fragment slot="annotation">这是<b>加粗</b>注解，含 <a href="...">链接</a></Fragment></Term>
+
+这是一个 <Term>富文本术语<Fragment slot="annotation">这是<b>加粗</b>
+ 的注解，含一个 <a href="https://example.com" class="underline">链接</a> 和 <code> some code </code></Fragment></Term> 的例子。
+
+<Term>这是一个插入了图片的注解<Fragment slot="annotation">闪光晓猫<img src="https://img.055933.xyz/file/1788189044097_giphy__2_.gif" alt="图片注解" /></Fragment></Term>
+
+## HTML语法
+
+### 下划线
+
+分别为单下划线和双下划线，分别有4px和3px的距离，而不是和中文文本脸贴脸，可能英文看上不贴吧
+
+```html
+<u>我需要强调这句话</u>
+<u title="类似于注解">一个类似于注解的下划线语法</u>
+```
+
+<u>我需要强调这句话</u>
+
+<u title="类似于注解">一个类似于注解的下划线语法</u>
+
+### 重点
+
+字面意思的「重点」，用在文本下
+
+```html
+谁不想要一个<span class="em">沾上去就会睡着的枕头</span>呢
+```
+
+谁不想要一个<span class="em">沾上去就会睡着的枕头</span>呢
