@@ -1,15 +1,15 @@
-:root {
+/* :root {
   color-scheme: light dark;
   --max-width: 42rem;
-}
+} */
 
-body {
+/* body {
   margin: 0 auto;
   padding: 2rem 1rem;
   max-width: var(--max-width);
   font-family: system-ui, sans-serif;
   line-height: 1.6;
-}
+} */
 
 nav ul {
   display: flex;
@@ -55,4 +55,50 @@ img, picture {
   .notbyai-badge-dark {
     display: inline-block;
   }
+}
+
+/* ------------inline spoiler样式---------- */
+.inline-spoiler {
+  display: inline;
+  cursor: pointer;
+}
+
+/* 揭晓（复选框被选中）后，不再显示手型光标 */
+.inline-spoiler:has(> .inline-spoiler-toggle:checked) {
+  cursor: auto;
+}
+
+/* 揭晓后内容可正常选中、不必再有遮罩hover反馈 */
+.inline-spoiler:has(> .inline-spoiler-toggle:checked) > .inline-spoiler-content:hover {
+  background-color: transparent;
+}
+
+/* 隐藏复选框本身，但保留其可访问性和可点击性 */
+.inline-spoiler-toggle {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none; /* 让 label 来接收点击 */
+}
+
+/* 默认状态：内容被遮盖 */
+.inline-spoiler-content {
+  background-color: var(--link-color);
+  color: transparent;
+  border-radius: 3px;
+  padding: 0 2px;
+  transition: background-color 0.2s, color 0.2s;
+  user-select: none;
+  
+  &:hover {
+    background-color: color-mix(in srgb, var(--visited-color) 80%, black);
+  }
+}
+
+/* 复选框被选中时，揭示内容 */
+.inline-spoiler-toggle:checked + .inline-spoiler-content {
+  background-color: transparent;
+  color: inherit;
+  user-select: text;
 }

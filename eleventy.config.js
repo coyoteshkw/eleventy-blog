@@ -95,6 +95,18 @@ export default function (eleventyConfig) {
       </div>`;
     }
   );
+  
+  // 简单的唯一 ID 生成器
+  let spoilerId = 0;
+
+  // 行内spoiler块 用法：{% spoiler "文本" %}
+  eleventyConfig.addShortcode("spoiler", function (text) {
+    const id = `spoiler-${++spoilerId}`;
+    return `<label class="inline-spoiler" for="${id}">
+      <input type="checkbox" id="${id}" class="inline-spoiler-toggle" />
+      <span class="inline-spoiler-content">${text}</span>
+    </label>`;
+  });
 
   eleventyConfig.addCollection("tagList", function (collectionApi) {
     const tagMap = new Map(); // key: 小写, value: { name, posts }
