@@ -102,3 +102,61 @@ img, picture {
   color: inherit;
   user-select: text;
 }
+
+/* ================= 折叠块 ================= */
+details.collapsible {
+  /* 当前文字颜色的30%透明度的颜色 */
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 5px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+details.collapsible summary {
+  /* 多次点击summary时不会触发选中 */
+  user-select: none;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  background: transparent;
+  padding: 0.5rem 0.8rem; 
+  font-weight: 600;
+   letter-spacing: 0.1em;
+  /* border-radius: 5px 5px 0 0; */
+  /* border-bottom: 1px solid #dcdcdc; */
+}
+
+details.collapsible > div.content {
+  padding: 0 0.8rem; 
+  border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+
+details.collapsible > summary span.icon {
+  width: 24px;
+  height: 24px;
+  transition: all 0.3s;
+  margin-left: auto;
+}
+
+details.collapsible[open] summary span.icon {
+  transform: rotate(180deg);
+}
+
+details.collapsible > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* 只有在 JS 生效时，才应用动画 */
+details.js-ready > div {
+  overflow: hidden;
+  transition:
+    height 0.2s ease-out,
+    padding 0.2s ease-out
+}
+
+details.js-ready:not([open]) > div {
+  height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-top-width: 0;
+}

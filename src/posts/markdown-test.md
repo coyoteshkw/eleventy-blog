@@ -16,6 +16,28 @@ You will like those projects!
 
 这里应该有一个剧透块。{% spoiler "我喜欢吃披萨" %}
 
+这里应该有一个折叠块
+
+{% collapse "打开一个折叠！" %}
+这里面可以直接写 **Markdown** 语法。
+
+甚至可以有列表：
+- 第一点
+- 第二点
+
+```
+<details>
+    <summary>Life Story</summary>
+  <div>Nothing special, I think you're pretty cool.</div>
+</details>
+```
+{% endcollapse %}
+
+<details>
+    <summary>Life Story</summary>
+  <div>Nothing special, I think you're pretty cool.</div>
+</details>
+
 # h1 Heading 8-)
 ## h2 Heading
 ### h3 Heading

@@ -206,23 +206,25 @@ pre code {
 }
 
 /* Details */
-details {
+details:not(.collapsible) {
   margin-block: 1.5em;
 }
 
-summary {
+details:not(.collapsible) summary {
+  user-select: none;
   cursor: pointer;
 }
 
-details[open] > summary {
+details:not(.collapsible)[open] > summary {
   margin-block-end: 0.5em;
 }
 
-details > summary + * {
-  margin-block-start: 0;
+details:not(.collapsible) > summary + * {
+  margin-block-start: 0.5em;
+  margin-inline-start: 0.8em;
 }
 
-details > :last-child {
+details:not(.collapsible) > :last-child {
   margin-block-end: 0;
 }
 

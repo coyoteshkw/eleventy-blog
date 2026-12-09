@@ -107,6 +107,26 @@ export default function (eleventyConfig) {
       <span class="inline-spoiler-content">${text}</span>
     </label>`;
   });
+  
+  eleventyConfig.addPairedShortcode("collapse", function(content, summaryText = "点击展开") {
+    // 这里返回生成的 HTML 结构
+    return `
+<details class="collapsible">
+  <summary>
+    ${summaryText}
+    <span class="icon">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+        <path d="M6 9l6 6l6 -6" />
+      </svg>
+    </span>
+  </summary>
+  <div class="content">
+    ${content}
+  </div>
+</details>
+    `;
+  });
 
   eleventyConfig.addCollection("tagList", function (collectionApi) {
     const tagMap = new Map(); // key: 小写, value: { name, posts }
