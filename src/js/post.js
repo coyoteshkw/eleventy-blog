@@ -86,3 +86,114 @@ document.querySelectorAll('details').forEach((details) => {
     }
   });
 });
+
+
+
+
+/* 
+横向画廊中的竖向滑动转换成横向滑动
+ */
+const GESTURE_GAP_MS = 50;
+
+document.querySelectorAll('article.content p:has(> img + img)').forEach((gallery) => {
+  const imgs = Array.from(gallery.querySelectorAll('img'));
+  // 系统是否开启减少动效
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let lastWheelAt = 0;
+  // 是否跳出监听
+  let releasedThisGesture = false;
+  let bouncedThisGesture = false; // 本次手势是否已经弹过
+
+  /* 参数 end/start 撞到底部/顶部 */
+  function bounce(dir) {
+    if (reducedMotion || imgs.length === 0) return;
+
+    // 撞到最右端时左移18px模仿回弹，撞到最左端右移
+    const dx = dir === 'end' ? -18 : 18;
+
+    imgs.forEach((img) => {
+      // 取消这张图上由 Web Animations API 创建的所有进行中动画，避免触发多次回弹
+      img.getAnimations().forEach((a) => a.cancel());
+      // 动画设置，在总时长30%处到达最大位移，在剩下70%的时间里归回正位
+      img.animate(
+        [
+          { transform: 'translateX(0)' },
+          { transform: `translateX(${dx}px)`, offset: 0.3 },
+          { transform: 'translateX(0)' },
+        ],
+        { duration: 300, easing: 'cubic-bezier(0.2, 0.8, 0.3, 1)' }
+      );
+    });
+  }
+
+  gallery.addEventListener('wheel', (event) => {
+    // deltaX在横滑时是主导，横滑时放行
+    if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+
+    // 获取竖滑距离
+    let delta = event.deltaY;
+    // 把不同浏览器的 deltaY 单位归一化，deltaMode 0=像素 1=按行(firefox) 2=按页
+    if (event.deltaMode === 1) delta *= 16; // 将按行移动转换为16px像素
+    else if (event.deltaMode === 2) delta *= gallery.clientHeight; // 将按页移动转换为乘以画廊容器可视高度
+
+    // 获取系统时间戳，判断与上一次wheel事件发生的时间是否＞设定的50ms
+    const now = performance.now();
+    const newGesture = now - lastWheelAt > GESTURE_GAP_MS;
+    lastWheelAt = now;
+    // 新滑动 - 不要跳出监听，也没有弹
+    if (newGesture) {
+      releasedThisGesture = false;
+      bouncedThisGesture = false; // 新手势重置回弹标志
+    }
+
+    // 画廊里所有内容加起来有多宽 - 画廊容器可视区域的宽度（不含滚动条，不含溢出的内容）
+    // = 这个画廊横向最多还能滚动多远，小于零那就是根本没法滚，跳出监听
+    const maxScroll = gallery.scrollWidth - gallery.clientWidth;
+    if (maxScroll <= 0) return;
+
+    // 滚动方向：true 表示向下/向右（deltaY 为正），false 表示向上/向左
+    const goingDown = delta > 0;
+    // scrollLeft = 当前已经滚动的距离，范围0 - maxScroll
+    const atStart = gallery.scrollLeft <= 0; // 当前滚动条是否在最左端
+    const atEnd = gallery.scrollLeft >= maxScroll - 1; // 是否在最右端，-1 是避免误差
+    // 根据竖向滚动方向判断是检查是否在最左还是在最右
+    const goingOut = goingDown ? atEnd : atStart;
+    // 如果不在最左(或者最右)，就代表正在中间部分滚动，
+    // 将用户的竖向滚动转换成横向
+    if (!goingOut) {
+      // 避免默认行为（绕过横向滚动直接继续滚动页面）
+      event.preventDefault();
+      // 把垂直滚动量转成横向滚动量
+      gallery.scrollLeft += delta;
+      return;
+    }
+
+    // 本质是不需要竖向滚动转换成横向滚动的情况，代表用户要翻页而不是滚动画廊
+    // 撞边后的放行判断，撞边后如果已经停止监听，就不要二次放行
+    if (releasedThisGesture) return;
+    // 新手势 + 在边缘朝外 → 用户停手后明确再次发起滚动，意图是“我要翻页”
+    // 那么，结束此次监听，让用户下滚页面
+    if (newGesture) {
+      releasedThisGesture = true;
+      return;
+    }
+
+    // 不是正在画廊中段滚动，也不是要翻页，那就要滚了，而且要用bounce函数了
+    // 取消浏览器的默认滚动——页面不会动
+    event.preventDefault();
+
+    // 标记为已弹，并触发回弹，同一次手势只弹一次
+    if (!bouncedThisGesture) {
+      bouncedThisGesture = true;
+      // 根据鼠标竖向滚动方向判断是往哪边弹
+      bounce(goingDown ? 'end' : 'start');
+    }
+  }, { passive: false });
+
+  // 如果用户在中途把鼠标从画廊中移出去了，重置滚动情况
+  gallery.addEventListener('mouseleave', () => {
+    releasedThisGesture = false;
+    bouncedThisGesture = false;
+  });
+});

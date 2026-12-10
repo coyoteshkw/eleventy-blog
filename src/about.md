@@ -64,11 +64,13 @@ Nice to meet ya.
 
 以下排名按照近期使用频率
 
-- **编辑器**：Neovim、Zed、VSCode
+更新于：2026-12-10
+
+- **编辑器**：Winc、Neovim、VSCode、Zed
 - **终端**：Kitty、Ghostty、WezTerm
 - **系统**：MacOS10、ALibaba Linux(服务器)、Windows 11、openSUSE(曾长期使用)、Arch Linux(感觉终有一天会再用)
 - **笔记**：Neovim、MarkEdit、SilverBullet、files.md、Obsidian、Notion、Typora、Vimwiki
-- **邮件**：QQ Mail、Proton Mail、Gmail
+- **邮件**：Proton Mail、QQ Mail、Gmail
 - **密码管理**：Proton Pass、BitWarden
 - **图床**：Cloudfalre ImgBed、腾讯云OSS
 

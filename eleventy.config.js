@@ -25,6 +25,7 @@ export default function (eleventyConfig) {
     });
   });
 
+  // 图像短代码
   eleventyConfig.addAsyncShortcode(
     "image",
     async function (src, alt, sizes = "(min-width: 42rem) 42rem, 100vw") {
@@ -50,6 +51,7 @@ export default function (eleventyConfig) {
     }
   );
 
+  // 睡眠小组件
   eleventyConfig.addShortcode(
     "sleepBar",
     function (label, bed, wake, anchorHour = 20) {
@@ -108,6 +110,7 @@ export default function (eleventyConfig) {
     </label>`;
   });
   
+  // 行内折叠块 用法：{% collapse "折叠标题"} 内容 {% endcollapse %}
   eleventyConfig.addPairedShortcode("collapse", function(content, summaryText = "点击展开") {
     // 这里返回生成的 HTML 结构
     return `

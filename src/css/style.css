@@ -160,3 +160,51 @@ details.js-ready:not([open]) > div {
   padding-bottom: 0;
   border-top-width: 0;
 }
+
+/* 
+横向画廊，markdown图片语法插入多张图片但中间不换行时触发
+原理：不换行时渲染结果会生成在同一个p标签中，选中p标签即可进行处理
+*/
+article.content p:has(> img + img) {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  gap: 1.33rem;
+  
+  padding-bottom: 1rem;
+}
+
+article.content p:has(> img + img) > img {
+  flex: 0 0 auto;
+  width: 28rem;
+  /* 给图片设置宽高比 16:10 */
+  aspect-ratio: 16 / 10;
+  /* 图片内容按比例填满 28rem × 16:10 的框，超出部分被裁剪（灯箱放大后仍是完整图片） */
+  object-fit: cover;
+}
+
+article.content p:has(> img + img) > img:focus {
+  /* outline会在展开大图并退出后出现，不太美观 */
+  outline: none;
+  box-shadow: none;
+}
+
+/* 选中p标签的滚动条，设置滚动条高度，否则滚动条默认不出现 */
+article.content p:has(> img + img)::-webkit-scrollbar {
+  height: 1rem;
+}
+
+/* 选中滚动条中可拖动的“滑块”部分 */
+article.content p:has(> img + img)::-webkit-scrollbar-thumb {
+  background-color: #38445b;
+  border-radius: .25rem;
+}
+
+/* 选中滚动条的轨道，也就是滑块滑动的背景区域 */
+article.content p:has(> img + img)::-webkit-scrollbar-track {
+  background-color: transparent;
+  border: 1px solid #505c73;
+  border-radius: .25rem;
+}

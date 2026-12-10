@@ -41,15 +41,9 @@ r2modman也一样，无法跨盘安装mod。可能在Windows上没有这个问�
 
 ::github{repo="ebkr/r2modmanPlus"}
 
-<Carousel dot-placement="bottom" autoplay>
-
 ![image.png](https://img.055933.xyz/file/1792574829250_image.png)
-
 ![image.png](https://img.055933.xyz/file/1792574829918_image.png)
-
 ![image.png](https://img.055933.xyz/file/1792574837529_image.png)
-
-</Carousel>
 
 值得一提的是每次启动时都会打开的这个页面
 
