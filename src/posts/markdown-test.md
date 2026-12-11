@@ -38,6 +38,22 @@ You will like those projects!
   <div>Nothing special, I think you're pretty cool.</div>
 </details>
 
+这里应该有一个GitHub预览卡片
+
+{% github "tailwindlabs/tailwindcss" %}
+
+{% githubSocialCard "11ty/eleventy" %}
+
+{% githubSocialCard "coyoteshkw/coyotec-blog" %}
+
+{% ogImage "https://coyoteshkw.com" %}
+
+这里应该有一个linkcard
+
+{% linkCard "萨查日志", "https://coyoteshkw.com", "写点长一些的话吧看看健壮性" %}
+
+{% linkCard "BEM", "https://www.getbem.com/", "CSS Method" %}
+
 # h1 Heading 8-)
 ## h2 Heading
 ### h3 Heading

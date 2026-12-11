@@ -28,6 +28,8 @@ SealDice（海豹骰）是一款专为 TRPG(桌上角色扮演游戏)玩家开�
 
 <LinkCard href="https://docs.sealdice.com/deploy/quick-start.html" title="海豹手册"/>
 
+{% linkCard "海豹手册" "https://docs.sealdice.com/deploy/quick-start.html" %}
+
 在[Github Realease](https://github.com/sealdice/sealdice-build/releases)下载最新开发版Latest Dev。我下载linux_amd64版本
 
 上传到服务器，我在用Mac + iterm2，使用了iterm2-zmodem脚本，在item2上用sz指令上传。也可以使用scp指令直接上传到执行位置，二者没区别

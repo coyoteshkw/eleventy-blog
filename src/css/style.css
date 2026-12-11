@@ -208,3 +208,102 @@ article.content p:has(> img + img)::-webkit-scrollbar-track {
   border: 1px solid #505c73;
   border-radius: .25rem;
 }
+
+/* 
+  link card
+ */
+.link-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  border: 1px solid #ccc;
+  margin-block: 1rem;
+  /* 当前文字颜色的30%透明度的颜色 */
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 8px;
+  text-decoration: none;
+  transition:border-color .2s,box-shadow .2s;
+  color: var(--text-color);
+  overflow: hidden;
+  background-color: color-mix(in srgb, var(--background-color) 80%, white);
+  
+  h4 {
+    all: unset;
+    font-size: .875rem;
+    color: var(--heading-color);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+  p {
+    all: unset;
+    display: block;
+    color: var(--text-color);
+    color: #9ca3af;
+    font-size: .75rem;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+  
+  &:hover {
+    border: 1px solid color-mix(in srgb, currentColor 60%, transparent);
+    box-shadow:0 4px 12px rgba(0,0,0,.08);
+  }
+}
+
+.link-card__body {
+  flex: 1;
+  min-width: 0;
+  padding: 1rem;
+  display: grid;
+  gap: .5rem;
+}
+
+.link-card__favicon {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  /* color: color-mix(in srgb, currentColor 60%, transparent); */
+  color: #9ca3af;
+  font-size: .75rem;
+  
+  span {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+}
+
+.link-card__img {
+  flex: 0 0 auto;
+  width: 180px;
+  height: 110px;
+  /* margin-left: 1rem; */
+  
+  img {
+    display: block;
+    /* height: 120px; */
+    height: 100%;
+    /* width: auto; */
+    width: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .link-card__body {
+    gap: .2rem;
+  }
+  .link-card__img {
+    width: 150px; /* 手机上图片变窄一点 */
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .link-card {
+    background-color: color-mix(in srgb, var(--background-color) 90%, black);
+  }
+}

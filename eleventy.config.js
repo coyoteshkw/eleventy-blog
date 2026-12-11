@@ -3,6 +3,7 @@ import Image from "@11ty/eleventy-img";
 import { feedPlugin } from "@11ty/eleventy-plugin-rss";
 import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
 import { parse as csvParse } from 'csv-parse/sync';
+import githubCard from "./src/shortcode/github-card.js";
 
 export default function (eleventyConfig) {
   eleventyConfig.addPlugin(eleventyNavigationPlugin);
@@ -130,6 +131,81 @@ export default function (eleventyConfig) {
 </details>
     `;
   });
+  
+  eleventyConfig.addShortcode("githubSocialCard", function(repo) {
+    if (!repo) {
+      throw new Error("githubSocialCard shortcode requires a 'repo' parameter (e.g., repo=\"owner/repo\")");
+    }
+    
+    const ogImageUrl = `https://opengraph.githubassets.com/1/${repo}`;
+    const repoUrl = `https://github.com/${repo}`;
+    
+    return `
+      <a href="${repoUrl}" target="_blank" rel="noopener noreferrer" class="github-social-card">
+        <img src="${ogImageUrl}" alt="${repo} GitHub Repository" loading="lazy" />
+      </a>
+    `;
+  });
+  
+  eleventyConfig.addShortcode("ogImage", function(repoUrl) {
+    // 对 URL 进行编码
+    const encodedUrl = encodeURIComponent(repoUrl);
+    const ogImageUrl = `https://v1.opengraph.11ty.dev/${encodedUrl}/`;
+    
+    return `
+      <a href="${repoUrl}" target="_blank" rel="noopener noreferrer">
+        <img src="${ogImageUrl}" alt="${repoUrl} GitHub Repository" loading="lazy" />
+      </a>
+    `;
+  });
+  
+  eleventyConfig.addShortcode("linkCard", function(title, url, desc = "", image = "") {
+    // 对 URL 进行编码
+    const encodedUrl = encodeURIComponent(url);
+    let ogImageUrl  = ``
+    if (image) {
+      ogImageUrl = image;
+    } else {
+      ogImageUrl = `https://v1.opengraph.11ty.dev/${encodedUrl}/onerror/`;
+    }
+    // const ogImageUrl = `https://v1.opengraph.11ty.dev/${encodedUrl}/onerror/`;
+    let hostname = "";
+    try {
+      hostname = new URL(url).hostname;
+    } catch {
+      hostname = url;
+    }
+    
+    return `
+    <div>
+      <a class="link-card" href="${url}" target="_blank" rel="noopener noreferrer">
+        <div class="link-card__img">
+          <img src="${ogImageUrl}" alt="${url} og image" onerror="this.parentElement.style.display='none'"
+           />
+        </div>
+        <span class="link-card__body">
+          <!-- 域名 + favicon -->
+          <span class="link-card__favicon flex items-center gap-1.5 text-xs text-muted-foreground">
+            <img
+              src="https://www.google.com/s2/favicons?domain=${hostname}&sz=16"
+              alt="${hostname} favicon"
+              class="link-card-favicon inline-block size-4 rounded-sm shrink-0"
+              width="16"
+              height="16"
+              loading="lazy"
+              onerror="this.style.display='none'"
+            />
+            <span class="truncate">${hostname}</span>
+          </span>
+          <h4>${title}</h4>
+          <p>${desc}</p>
+        </span>
+      </a>
+    </div>
+    `;
+  });
+  
+  eleventyConfig.addShortcode("github", githubCard);
 
   eleventyConfig.addCollection("tagList", function (collectionApi) {
     const tagMap = new Map(); // key: 小写, value: { name, posts }

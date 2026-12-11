@@ -84,12 +84,12 @@ ls -l /opt/easybot/{data,logs}
 ### EasyBot - mod端
 我是1.21.1 neoforge模组服，在官网下载对应版本即可
 
-<LinkCard title="EasyBot mod下载" href="https://docs.inectar.cn/docs/easybot/quick_start/plugin/mod/install_mod" image="https://img.055933.xyz/file/1783003642935_image.png"></LinkCard>
+{% linkCard "EasyBot mod下载" "https://docs.inectar.cn/docs/easybot/quick_start/plugin/mod/install_mod" "" "https://img.055933.xyz/file/1783003642935_image.png" %}
 
 ### Napcat
 安装[Napcat](https://napneko.github.io/)，一个QQ机器人的坚实桥梁，“现代化的基于NTQQ的Bot协议端实现”，同样可通过Docker安装
 
-<LinkCard title="NapcatQQ" description="现代化的基于 NTQQ 的 Bot 协议端实现" href="https://napneko.github.io/" image="https://img.055933.xyz/file/1783004495289_image.png"></LinkCard>
+{% linkCard "NapcatQQ" "https://napneko.github.io/" "" "https://img.055933.xyz/file/1783004495289_image.png"%}
 
 同样使用Docker安装，具体步骤在EasyBot文档中已经写了，不再赘述，我保持和EB一致，放在`/opt/napcat`下
 
