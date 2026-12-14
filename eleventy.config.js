@@ -5,7 +5,23 @@ import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
 import { parse as csvParse } from 'csv-parse/sync';
 import githubCard from "./src/shortcode/github-card.js";
 
+// import markdownIt from "markdown-it";
+// import markdownItAbbr from "markdown-it-abbr";
+import { glossaryAbbr } from 'markdown-it-glossary';
+import path from 'node:path';
+
 export default function (eleventyConfig) {
+  // eleventyConfig.amendLibrary("md", (mdLib) => {
+  //   mdLib.use(markdownItAbbr);
+  // });
+  eleventyConfig.amendLibrary("md", (mdLib) => {
+    mdLib.use(glossaryAbbr, {
+      file: path.resolve(import.meta.dirname, 'glossary.md'),
+      // 只标记首次出现的缩写
+      firstOnly: true, 
+    });
+  });
+  
   eleventyConfig.addPlugin(eleventyNavigationPlugin);
 
   // 告诉11ty不处理以下文件，直接放入编译结果中

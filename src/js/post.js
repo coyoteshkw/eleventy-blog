@@ -197,3 +197,31 @@ document.querySelectorAll('article.content p:has(> img + img)').forEach((gallery
     bouncedThisGesture = false;
   });
 });
+
+// abbr
+document.querySelectorAll('abbr[title]').forEach(abbr => {
+  // 保存原始缩写文本和全称
+  const originalText = abbr.textContent;
+  const fullText = abbr.getAttribute('title');
+  let expanded = false;
+  
+  abbr.addEventListener('click', function() {
+    // 如果当前显示的是缩写，就展开
+    // if (this.textContent === originalText) {
+      // 已经展开的内容不再执行操作，避免双击选中时重复运行
+      // 用{once: true}会出现意想不到的样式错位
+      if (expanded) return;
+      this.textContent = `${originalText} (${fullText})`;
+      this.removeAttribute('title'); // 展开后去掉悬停提示
+      this.classList.add('is-expanded');
+      expanded = true;
+    // } 
+    // else {
+    //   // 如果已经展开，就收回
+    //   this.textContent = originalText;
+    //   this.setAttribute('title', fullText);
+    //   this.classList.remove('is-expanded');
+    // }
+  });
+});
+

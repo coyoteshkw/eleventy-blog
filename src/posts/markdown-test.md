@@ -54,6 +54,11 @@ You will like those projects!
 
 {% linkCard "BEM", "https://www.getbem.com/", "CSS Method" %}
 
+这里应该有一个术语解释
+
+With <abbr title="Eleventy">11ty</abbr> you can use 
+<abbr title="Cascading Style Sheets">CSS</abbr>.
+
 # h1 Heading 8-)
 ## h2 Heading
 ### h3 Heading
@@ -281,6 +286,8 @@ This is HTML abbreviation example.
 It converts "HTML", but keep intact partial entries like "xxxHTMLyyy" and so on.
 
 *[HTML]: Hyper Text Markup Language
+
+It converts "HTML", but keep intact partial entries like "xxxHTMLyyy" and so on.
 
 ### [Custom containers](https://github.com/markdown-it/markdown-it-container)
 
