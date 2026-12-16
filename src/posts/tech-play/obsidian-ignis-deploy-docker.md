@@ -13,8 +13,8 @@ category: 折腾
 ---
 
 ## 省流版
-<Collapse title="适合急急急人士">
 
+{% collapse "适合急急急人士" %}
 如果你完全明白你要做什么并且急着使用，这是省流版：
 
 1. Docker部署：
@@ -80,7 +80,7 @@ docker compose logs -f
 2. 通过Cloudflare Tunnel转发本地端口，实现HTTPS协议访问。确定有效，且方便快捷
 3. 利用Cloudflare Access零信任(叫Zero Trust)服务限制访问，策略选择邮箱固定值为自己的登录邮箱
 
-</Collapse>
+{% endcollapse %}
 
 
 ## 什么是ignis，我用它的原因

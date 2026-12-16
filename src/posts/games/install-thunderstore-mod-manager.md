@@ -13,7 +13,7 @@ category: 游戏
 
 ## Gale Mod Manager
 
-::github{repo="Kesomannen/gale"}
+{% github "Kesomannen/gale" %}
 
 GaleModManager是Thunderstore的一个现代轻量级模组管理器，代替TS自己的管理器
 
@@ -39,7 +39,7 @@ r2modman也一样，无法跨盘安装mod。可能在Windows上没有这个问�
 
 虽然前面一直在嫌弃，但是r2modman是我用过的第一款Thunderstore第三方mod管理器。没有中文、界面略显简陋，功能还是没问题的，而且更老牌一些
 
-::github{repo="ebkr/r2modmanPlus"}
+{% github "ebkr/r2modmanPlus" %}
 
 ![image.png](https://img.055933.xyz/file/1792574829250_image.png)
 ![image.png](https://img.055933.xyz/file/1792574829918_image.png)

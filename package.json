@@ -24,6 +24,7 @@
     "@11ty/eleventy": "^3.1.8",
     "@11ty/eleventy-img": "^7.1.1",
     "@11ty/eleventy-navigation": "^1.0.5",
+    "@peaceroad/markdown-it-footnote-here": "^0.8.0",
     "csv-parse": "^7.0.3",
     "markdown-it-glossary": "^0.7.2",
     "pagefind": "^1.6.0"

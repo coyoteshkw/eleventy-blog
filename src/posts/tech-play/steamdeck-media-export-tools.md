@@ -53,7 +53,7 @@ Steam录制的视频不是常见的mp4格式，无法直接提取。一分钟内
 
 一开始做的时候只打算做一个命令行小工具，但逐渐变成了桌面端和Decky Loader都可以运行的项目，还是没想好叫什么名字，姑且在这里称呼为Steam Media Export（SME?)
 
-::github{repo="coyoteshkw/steamdeck-media-export"}
+{% github "coyoteshkw/steamdeck-media-export" %}
 
 
 ### 录像处理

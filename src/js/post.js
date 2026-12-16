@@ -198,7 +198,9 @@ document.querySelectorAll('article.content p:has(> img + img)').forEach((gallery
   });
 });
 
-// abbr
+/*
+abbr点击后展开
+*/
 document.querySelectorAll('abbr[title]').forEach(abbr => {
   // 保存原始缩写文本和全称
   const originalText = abbr.textContent;
@@ -225,3 +227,90 @@ document.querySelectorAll('abbr[title]').forEach(abbr => {
   });
 });
 
+/*
+github card的JS代码部分
+*/
+(() => {
+  "use strict";
+
+  // 把 1234 格式化成 "1.2K"
+  function formatCompactNumber(value) {
+    try {
+      return new Intl.NumberFormat("en-us", {
+        notation: "compact",
+        maximumFractionDigits: 1,
+      })
+        .format(value)
+        .replaceAll("\u202f", "");
+        // 处理浏览器渲染结果中可能性瘦空格
+    } catch {
+      return String(value ?? "0");
+    }
+  }
+
+  // 用 API 返回的数据填充卡片
+  function renderCard(card, data) {
+    const setText = (field, text) => {
+      const node = card.querySelector(`[data-gc="${field}"]`);
+      if (node) node.textContent = text;
+    };
+
+    // 删掉desc里的Emoji短代码(github常用)
+    setText(
+      "description",
+      (data.description || "").replace(/:[a-zA-Z0-9_]+:/g, "") || "No description",
+    );
+    setText("language", data.language || "");
+    setText("forks", formatCompactNumber(data.forks));
+    setText("stars", formatCompactNumber(data.stargazers_count));
+    setText("license", data.license?.spdx_id || "no-license");
+
+    const avatar = card.querySelector('[data-gc="avatar"]');
+    if (avatar && data.owner?.avatar_url) {
+      avatar.style.backgroundImage = `url(${data.owner.avatar_url}&s=40)`;
+      avatar.classList.add("loaded");
+    }
+    card.classList.remove("fetch-waiting");
+  }
+
+  // 请求并渲染单张卡片
+  async function loadCard(card) {
+    const GITHUB_TOKEN = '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'
+    const repo = card.dataset.repo;
+    if (!repo) return;
+
+    // 6秒内没有返回结果，自动abort触发AbortError，try块走catch
+    // 监听需要返回结果的对象通过对其传入singal: controller.singal实现
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
+
+    try {
+      const response = await fetch(`https://api.github.com/repos/${repo}`, {
+        headers: {
+          Authorization: `Bearer ${GITHUB_TOKEN}`,
+          Accept: "application/vnd.github+json",
+        },
+        referrerPolicy: "no-referrer",
+        signal: controller.signal,
+      });
+      clearTimeout(timer);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+      renderCard(card, data);
+    } catch (error) {
+      clearTimeout(timer);
+      card.classList.remove("fetch-waiting");
+      card.classList.add("fetch-error");
+      const description = card.querySelector('[data-gc="description"]');
+      if (description) {
+        description.textContent = "无法加载仓库信息，点击前往 GitHub 查看";
+      }
+      // 6秒时间到了没有返回结果会触发这个
+      if (error?.name !== "AbortError") {
+        console.warn(`[GH-CARD] Failed to load ${repo}:`, error);
+      }
+    }
+  }
+
+  document.querySelectorAll(".card-github[data-repo]").forEach(loadCard);
+})();

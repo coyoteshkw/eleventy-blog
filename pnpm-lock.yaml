@@ -191,6 +191,9 @@ importers:
       '@11ty/eleventy-navigation':
         specifier: ^1.0.5
         version: 1.0.5
+      '@peaceroad/markdown-it-footnote-here':
+        specifier: ^0.8.0
+        version: 0.8.0
       csv-parse:
         specifier: ^7.0.3
         version: 7.0.3
@@ -467,6 +470,9 @@ packages:
     resolution: {integrity: sha512-cUA2+yXfbymdJllyMjY5YTBwuOgh0/H53Pn5fYKjDnDjk154Ft4U5RVj3TenWySPL/jG6zJfARUWSlyUyXHlZw==}
     cpu: [x64]
     os: [win32]
+
+  '@peaceroad/markdown-it-footnote-here@0.8.0':
+    resolution: {integrity: sha512-EfOeptK0ntUTfHAn8pVjG+bEXx/8ZdRQLpdF5ONpXl2OlTPSU9VNxlGJThCM5Mc1RVfswXTvZnB0+9CAMgsiCg==}
 
   '@rgrove/parse-xml@5.2.0':
     resolution: {integrity: sha512-UDu4Ha/ZAEI0O/Vw869KWwMM0gksSO6GY217cPO9MsEeAq9Nkj3ISB5gVZZimoUAy0NOPurf4zTMNJg4njEz2w==}
@@ -1234,6 +1240,8 @@ snapshots:
 
   '@pagefind/windows-x64@1.6.0':
     optional: true
+
+  '@peaceroad/markdown-it-footnote-here@0.8.0': {}
 
   '@rgrove/parse-xml@5.2.0': {}
 

@@ -472,7 +472,7 @@ nnoremap <silent> <Leader>z :Goyo 80<CR>
 
 ### ctrlp - 快速查找文件
 
-::github{repo="ctrlpvim/ctrlp.vim"}
+{% github "ctrlpvim/ctrlp.vim" %}
 
 nvim有telescope.nvim，但是我发现偶尔用一下的话，ctrlp也凑合够用
 
@@ -492,7 +492,7 @@ map <leader>b :CtrlPBuffer<cr>
 
 ### fzf - 快速查找文件
 
-::github{repo="junegunn/fzf.vim"}
+{% github "junegunn/fzf.vim" %}
 
 很长时间以来我都使用ctrlp，但用了fzf以后就真香了
 
@@ -513,7 +513,7 @@ fzf.vim真的很强大，你还可以用它来查看Git历史提交，映射的�
 
 ### vim-easymotion - 快速定位
 
-::github{repo="easymotion/vim-easymotion"}
+{% github "easymotion/vim-easymotion" %}
 
 关于easymotion，有很多人说它“违背了vim哲学”，但我觉得easymotion偶尔用一下也挺好的，相信Vim之父会原谅我的。如果是在NeoVim上，我会选择用flash.nvim插件替代
 
@@ -523,7 +523,7 @@ fzf.vim真的很强大，你还可以用它来查看Git历史提交，映射的�
 
 ### vim-surround - 快速修改
 
-::github{repo="tpope/vim-surround"}
+{% github "tpope/vim-surround" %}
 
 除了快速在word周围添加单引号双引号括号尖号之类的事情以外，它还可以添加tag，修改HTML时偶尔很好用
 
@@ -550,13 +550,13 @@ Visual Mode
 
 ### vim-expand-region - 快速选定
 
-::github{repo="terryma/vim-expand-region"}
+{% github "terryma/vim-expand-region" %}
 
 v选择模式下用`+`和`_`来拓展和缩减选定范围
 
 ### coc.nvim - 语法补全
 
-::github{repo="neoclide/coc.nvim"}
+{% github "neoclide/coc.nvim" %}
 
 coc插件的配置太长，创建一个plugin文件夹存放插件特定配置，编辑vimrc文件
 
@@ -927,7 +927,7 @@ autocmd! User GoyoLeave Limelight!
 
 ### vim-wiki
 
-::github{repo="vimwiki/vimwiki"}
+{% github "vimwiki/vimwiki" %}
 
 Emacs有org-mode，Vim有vim-wiki，虽然二者差远了，但vim-wiki还是很不错的
 
@@ -1029,6 +1029,6 @@ inoremap <C-Enter> <Esc>o
 
 ## 完整配置
 
-::github{repo="coyoteshkw/vim_config"}
+{% github "coyoteshkw/vim_config" %}
 
 我的完整配置公开在Github上

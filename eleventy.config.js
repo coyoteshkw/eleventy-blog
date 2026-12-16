@@ -5,21 +5,20 @@ import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
 import { parse as csvParse } from 'csv-parse/sync';
 import githubCard from "./src/shortcode/github-card.js";
 
-// import markdownIt from "markdown-it";
-// import markdownItAbbr from "markdown-it-abbr";
 import { glossaryAbbr } from 'markdown-it-glossary';
 import path from 'node:path';
+import mditFootnoteHere from '@peaceroad/markdown-it-footnote-here';
 
 export default function (eleventyConfig) {
-  // eleventyConfig.amendLibrary("md", (mdLib) => {
-  //   mdLib.use(markdownItAbbr);
-  // });
+  // mdLib即是11ty内部自带的markdown-it实例
   eleventyConfig.amendLibrary("md", (mdLib) => {
-    mdLib.use(glossaryAbbr, {
-      file: path.resolve(import.meta.dirname, 'glossary.md'),
-      // 只标记首次出现的缩写
-      firstOnly: true, 
-    });
+    mdLib
+      .use(glossaryAbbr, {
+        file: path.resolve(import.meta.dirname, 'glossary.md'),
+        // 只标记首次出现的缩写
+        firstOnly: true, 
+      })
+      .use(mditFootnoteHere )
   });
   
   eleventyConfig.addPlugin(eleventyNavigationPlugin);

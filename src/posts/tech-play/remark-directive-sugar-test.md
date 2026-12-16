@@ -228,9 +228,9 @@ function process() {
 ::github{repo="withastro/astro"}
 ```
 
-::github{repo="withastro/astro"}
+{% github "withastro/astro" %}
 
-::github{repo="coyoteshkw/tiddlylog"}
+{% github "coyoteshkw/tiddlylog" %}
 
 ## 注解语法
 

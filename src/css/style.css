@@ -331,3 +331,180 @@ abbr[title]:after {
   position: relative;
   top: -.4em;
 }
+
+/* ================== GitHub Card =================== */
+
+.card-github {
+  --gc-bg: #fff;
+  --gc-border: #e5e7eb;
+  --gc-border-hover: #d1d5db;
+  --gc-text: #111827;
+  --gc-muted: #6b7280;
+  --gc-divider: #d1d5db;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  padding: .75rem 1rem;
+  margin-block: 1rem;
+  border: 1px solid var(--gc-border);
+  border-radius: .5rem;
+  background: var(--gc-bg);
+  color: var(--gc-text);
+  text-decoration: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.card-github:hover {
+  border-color: var(--gc-border-hover);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+}
+
+@media (prefers-color-scheme:dark) {
+  .card-github {
+    --gc-bg: #1f2937;
+    --gc-border: #374151;
+    --gc-border-hover: #4b5563;
+    --gc-text: #f3f4f6;
+    --gc-muted: #9ca3af;
+    --gc-divider: #4b5563;
+  }
+}
+
+html[data-theme="dark"] .card-github {
+  --gc-bg: #1f2937;
+  --gc-border: #374151;
+  --gc-border-hover: #4b5563;
+  --gc-text: #f3f4f6;
+  --gc-muted: #9ca3af;
+  --gc-divider: #4b5563;
+}
+
+.gc-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: .875rem;
+}
+
+.gc-titlebar-left {
+  display: flex;
+  align-items: center;
+  gap: .375rem;
+  min-width: 0;
+}
+
+.gc-owner {
+  display: flex;
+  align-items: center;
+  gap: .375rem;
+  min-width: 0;
+}
+
+.gc-avatar {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: #e5e7eb center/cover no-repeat;
+  flex-shrink: 0;
+}
+
+.gc-user,
+.gc-repo {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gc-user {
+  color: var(--gc-muted);
+}
+
+.gc-divider {
+  color: var(--gc-divider);
+}
+
+.gc-repo {
+  font-weight: 600;
+  color: var(--gc-text);
+}
+
+.gc-github-logo {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  color: var(--gc-muted)
+}
+
+.gc-description {
+  font-size: .875rem;
+  color: var(--gc-muted);
+  line-height: 1.5;
+  min-height: 1.25rem
+}
+
+.gc-infobar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  font-size: .75rem;
+  color: var(--gc-muted);
+}
+
+.gc-stats-item,
+.gc-language {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: .25em;
+}
+
+/* 语言为空时不占位（图标和 gap 一并隐藏） */
+.gc-language:empty {
+  display: none;
+}
+
+.fetch-waiting .gc-description {
+  opacity: .6;
+}
+
+.fetch-error .gc-description {
+  color: #ef4444;
+}
+
+/* 图标: stars / forks / license / language — 使用当前文字色 */
+.gc-stats-item::before,
+.gc-language::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  background-color: currentColor;
+  mask-size: contain;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  flex-shrink: 0;
+}
+
+[data-gc="stars"]::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Zm0 2.445L6.615 5.5a.75.75 0 0 1-.564.41l-3.097.45 2.24 2.184a.75.75 0 0 1 .216.664l-.528 3.084 2.769-1.456a.75.75 0 0 1 .698 0l2.77 1.456-.53-3.084a.75.75 0 0 1 .216-.664l2.24-2.183-3.096-.45a.75.75 0 0 1-.564-.41L8 2.694Z'/%3E%3C/svg%3E");
+}
+
+[data-gc="forks"]::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z'/%3E%3C/svg%3E");
+}
+
+[data-gc="license"]::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8.75.75V2h.985c.304 0 .603.08.867.231l1.29.736c.038.022.08.033.124.033h2.234a.75.75 0 0 1 0 1.5h-.427l2.111 4.692a.75.75 0 0 1-.154.838l-.53-.53.529.531-.001.002-.002.002-.006.006-.006.005-.01.01-.045.04c-.21.176-.441.327-.686.45C14.556 10.78 13.88 11 13 11a4.498 4.498 0 0 1-2.023-.454 3.544 3.544 0 0 1-.686-.45l-.045-.04-.016-.015-.006-.006-.004-.004v-.001a.75.75 0 0 1-.154-.838L12.178 4.5h-.162c-.305 0-.604-.079-.868-.231l-1.29-.736a.245.245 0 0 0-.124-.033H8.75V13h2.5a.75.75 0 0 1 0 1.5h-6.5a.75.75 0 0 1 0-1.5h2.5V3.5h-.984a.245.245 0 0 0-.124.033l-1.289.737c-.265.15-.564.23-.869.23h-.162l2.112 4.692a.75.75 0 0 1-.154.838l-.53-.53.529.531-.001.002-.002.002-.006.006-.016.015-.045.04c-.21.176-.441.327-.686.45C4.556 10.78 3.88 11 3 11a4.498 4.498 0 0 1-2.023-.454 3.544 3.544 0 0 1-.686-.45l-.045-.04-.016-.015-.006-.006-.004-.004v-.001a.75.75 0 0 1-.154-.838L2.178 4.5H1.75a.75.75 0 0 1 0-1.5h2.234a.249.249 0 0 0 .125-.033l1.288-.737c.265-.15.564-.23.869-.23h.984V.75a.75.75 0 0 1 1.5 0Zm2.945 8.477c.285.135.718.273 1.305.273s1.02-.138 1.305-.273L13 6.327Zm-10 0c.285.135.718.273 1.305.273s1.02-.138 1.305-.273L3 6.327Z'/%3E%3C/svg%3E");
+}
+
+/* 代码符号 </>，用于仓库主语言 */
+[data-gc="language"]::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.72 3.22a.75.75 0 0 1 1.06 1.06L2.06 8l3.72 3.72a.75.75 0 1 1-1.06 1.06L.47 8.53a.75.75 0 0 1 0-1.06l4.25-4.25Zm6.56 0a.75.75 0 1 0-1.06 1.06L13.94 8l-3.72 3.72a.75.75 0 1 0 1.06 1.06l4.25-4.25a.75.75 0 0 0 0-1.06l-4.25-4.25Z'/%3E%3Cpath d='M8.25 2.5a.75.75 0 0 1 .75.75v9.5a.75.75 0 0 1-1.5 0v-9.5a.75.75 0 0 1 .75-.75Z'/%3E%3C/svg%3E");
+}
+
+
+@media (prefers-color-scheme: dark) {
+  .gc-avatar {
+    background-color: #374151;
+  }
+}

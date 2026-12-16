@@ -20,7 +20,7 @@ category: 游戏
 2. 可以用QQ和尚在开麦的朋友续聊，但是在玩游戏的时候经常会不注意QQ群消息，一份对话说两遍
 3. 游戏的对话无法存留到QQ，一些有趣的故事无法回忆。{% spoiler "实则是无法清算" %}
 
-<Collapse title="其实吧">
+{% collapse "其实吧" %}
 
 **如果是大型服务器，群服互联的主要用法是防熊验证**，但是我们用不太上
 
@@ -28,7 +28,7 @@ category: 游戏
 
 ![tom](https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMnRybm0wdXNqd28ydnE4YW9sMjQ3Mm4zMXRsZXNjMm1seDNxcnFhYyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/oQvpRPoB6BCyk/giphy.gif)
 
-</Collapse>
+{% endcollapse %}
 
 ## 选型
 1. 有一个MC mod就叫群服互联，但是比较老了，更新缓慢，在mcmod评论区推荐了[Easybot](https://docs.inectar.cn/docs/easybot/intro/)

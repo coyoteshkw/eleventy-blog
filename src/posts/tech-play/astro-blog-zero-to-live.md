@@ -35,14 +35,12 @@ Astro 是一个集多功能于一体的 Web 框架。访问速度快，内容驱
 
 **过渡效果优秀**这一点值得单独提一下，因为我的另一个站点[萨查周记](https://coyotec-weekly.pages.dev)本来是打算用[Astro Cactus](https://astro-cactus.chriswilliams.dev/)这个主题的，但是在Vibe Coding改造后，发现在本地运行时暗黑模式下，链接跳转会全屏放闪光弹，给所有人吃高闪。
 
-<Collapse title="没什么，只是折叠了一只吃高闪的小猫，以防你在深夜打开被闪到">
-
+{% collapse "没什么，只是折叠了一只吃高闪的小猫，以防你在深夜打开被闪到" %}
   <figure>
     <img class="w-2/3 md:w-1/3" src="https://img.055933.xyz/file/1788189044097_giphy__2_.gif" alt="cat-flashbang.gif" />
     <figcaption>调试Cactus那天晚上的我</figcaption>
   </figure>
-
-</Collapse>
+{% endcollapse %}
 
 
 部署到Cloudflare后有所好转，随心情放闪光弹，经过多次修复仍然无法解决，要么彻底放弃它的过渡效果，要么就期望用户不会在一个深夜不开灯地打开这个网站然后被闪瞎眼，于是只得放弃，改用和主站一样的Paper主题，保障用户眼睛健康
@@ -624,8 +622,7 @@ Cloudflare提供批量重定向方式，可以将某个域名和其下的所有�
 ## 附录3：个人写文章流程
 基本过程：<u> ~~files.md~~ markedit内写完 → neovim内看排版 → 博客内格式精修 → 发布</u>
 
-<Collapse title="修订前内容">
-
+{% collapse "修订前内容" %}
 files.md是一个浏览器内markdown软件，可同步到本地。非常轻量。要知道这些流程能够出现的主要原因是这台8G的Mac很难支持我在后台一直开着Obsidian然后用Aerospace卡顿地切来切去
 
 但是因为很精简，也没有显示行数的功能，有些细碎的排版比如图片上下空一行，很难看出来，在neovim里面过一遍更好，如果懒就直接让AI加空格
@@ -634,7 +631,7 @@ files.md是一个浏览器内markdown软件，可同步到本地。非常轻量�
 
 > files.md更像是我的个人记事本，而blog项目内都是真的要发布的文章，所以它们之间是我手动同步的，而不是用同一个仓库
 
-</Collapse>
+{% endcollapse %}
 
 MarkEdit是一个MacOS原生MD编辑工具，并非所见即所得，也没有高级的功能，但是很适合快速编写和检查排版
 
