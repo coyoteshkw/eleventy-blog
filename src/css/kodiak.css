@@ -122,7 +122,11 @@ a {
   padding-inline-start: 2em;
 }
 
-main :where(li) + :where(li) {
+/* main :where(li) + :where(li) {
+  margin-block-start: 0.3em;
+} */
+
+main :where(ul, ol):not([class]) > :where(li) + :where(li) {
   margin-block-start: 0.3em;
 }
 
@@ -410,7 +414,8 @@ footer p {
 }
 
 .blog-posts li {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto 1fr; /* 左列自适应内容尽量不换行，右列占满剩余并换行 */
   align-items: baseline;
   gap: 1.25em;
 }

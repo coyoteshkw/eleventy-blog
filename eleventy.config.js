@@ -8,6 +8,7 @@ import githubCard from "./src/shortcode/github-card.js";
 import { glossaryAbbr } from 'markdown-it-glossary';
 import path from 'node:path';
 import mditFootnoteHere from '@peaceroad/markdown-it-footnote-here';
+import admonitionPlugin from 'markdown-it-admonitions';
 
 export default function (eleventyConfig) {
   // mdLib即是11ty内部自带的markdown-it实例
@@ -18,7 +19,10 @@ export default function (eleventyConfig) {
         // 只标记首次出现的缩写
         firstOnly: true, 
       })
-      .use(mditFootnoteHere )
+      .use(mditFootnoteHere)
+      .use(admonitionPlugin, {
+        docusaurusStyle: false,
+      })
   });
   
   eleventyConfig.addPlugin(eleventyNavigationPlugin);

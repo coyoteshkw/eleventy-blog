@@ -5,6 +5,65 @@ eleventyNavigation:
   key: Home
   order: 1
 ---
-<h1>Welcome to my blog</h1>
-<p>This is the home page.</p>
+<h1>Hola!</h1>
+<p>我的个人记录，编程学习，折腾，游戏，什么都有</p>
 
+<div>
+  <a
+    href="<https://notbyai.fyi>"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="notbyai-badge mt-3 inline-block"
+    title="Written by Human, Not by AI"
+  >
+    <img
+      src="/assets/icons/Written-By-Human-Not-By-AI-Badge-white.svg"
+      alt="Written by Human, Not by AI"
+      class="notbyai-badge-light h-10 w-auto border-none rounded-none mt-0 mb-0"
+    />
+    <img
+      src="/assets/icons/Written-By-Human-Not-By-AI-Badge-black.svg"
+      alt="Written by Human, Not by AI"
+      class="notbyai-badge-dark h-10 w-auto border-none rounded-none mt-0 mb-0"
+    />
+  </a>
+</div>
+
+<h2>Featured</h2>
+
+{% assign featured_posts = collections.posts | where: "data.featured", true | reverse %}
+
+<ul class="home-posts">
+  {% for post in featured_posts %}
+    <li>
+      {% comment %} <div> {% endcomment %}
+        <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%d %b %Y' }}</time>
+        {% comment %} {% if post.data.tags %}
+        <ul class="home-tags">
+          {% for t in post.data.tags %}
+            {% unless t == "posts" %}
+            <li><a href="/tags/{{ t | downcase }}/">{{ t }}</a></li>
+            {% endunless %}
+          {% endfor %}
+        </ul>
+        {% endif %} {% endcomment %}
+      {% comment %} </div> {% endcomment %}
+      <a href="{{ post.url }}">{{ post.data.title }}</a>
+      <p>{{ post.data.description }}</p>
+    </li>
+  {% endfor %}
+</ul>
+
+<h2>Recent Posts</h2>
+  
+<ul class="blog-posts">
+  {% assign posts = collections.posts | reverse %}
+  {% for post in posts limit: 7 %}
+    <li>
+      <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%d %b %Y' }}</time>
+      <div>
+        <a href="{{ post.url }}">{{ post.data.title }}</a>
+      </div>
+    </li>
+  {% endfor %}
+</ul>

@@ -32,6 +32,49 @@ img, picture {
   display: block; /* 推荐加上，可以消除图片底部的基线空隙 */
 }
 
+.home-posts {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.home-posts div {
+  display: flex;
+  gap: .5rem;
+}
+
+.home-posts time {
+  /* all: unset; */
+}
+
+.home-posts li {
+  display: grid;
+}
+
+.home-posts > a {
+  font-weight: 600;
+}
+
+.home-tags {
+  all: unset;
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: .5rem;
+  font-family: ui-monospace, monospace;
+}
+
+.home-tags a {
+  text-decoration: none;
+  font-size: .875em;
+  color: var(--muted-color);
+  
+  &::before {
+    content: '#';
+  }
+}
+
 /* ---- Not By AI 徽章：白日显示 white 版本，深色模式显示 black 版本 ---- */
 .notbyai-badge-light {
   display: inline-block;

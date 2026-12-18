@@ -63,6 +63,76 @@ You will like those projects!
 With <abbr title="Eleventy">11ty</abbr> you can use 
 <abbr title="Cascading Style Sheets">CSS</abbr>.
 
+## callout基础 9 种类型
+
+> [!NOTE]
+> 这是 Note 类型。应显示蓝色信息图标，图标颜色与左边框一致。
+
+> [!TIP]
+> 这是 Tip 类型。应显示绿色灯泡图标。
+
+> [!INFO]
+> 这是 Info 类型。应显示青色信息图标。
+
+> [!WARNING]
+> 这是 Warning 类型。应显示橙色警告三角图标。
+
+> [!DANGER]
+> 这是 Danger 类型。应显示红色危险图标。
+
+> [!SUCCESS]
+> 这是 Success 类型。应显示绿色对勾图标。
+
+> [!QUESTION]
+> 这是 Question 类型。应显示紫色问号图标。
+
+> [!IMPORTANT]
+> 这是 Important 类型。应显示粉色重要图标。
+
+> [!CAUTION]
+> 这是 Caution 类型。应显示深橙色/红色 caution 图标。
+
+## 自定义标题
+
+> [!NOTE] 自定义标题
+> 标题不应再显示默认的 “Note”，但图标仍应保留。
+
+> [!WARNING] 部署前必读
+> 标题为中文时，图标和文字仍应水平居中对齐。
+
+## 折叠语法
+
+> [!NOTE]- 默认折叠的 Note
+> 初始应处于收起状态，标题右侧显示向右箭头。
+> 点击标题后展开，箭头变为向下。
+
+> [!TIP]+ 默认展开的 Tip
+> 初始应处于展开状态，标题右侧显示向下箭头。
+> 点击后收起，箭头变为向右。
+
+## 内容复杂度测试
+
+> [!INFO] 包含列表和代码
+> 下面是一段列表：
+> - 第一项
+> - 第二项
+>
+> 以及代码块：
+>
+> ```js
+> console.log('hello admonition');
+> ```
+>
+> 最后一段文字，用于检查 `.admonition-content` 的首尾 margin 是否被正确清除。
+
+## 嵌套测试（如果插件支持嵌套 callout）
+
+> [!NOTE] 外层 Note
+> 外层内容。
+>
+> > [!TIP] 内层 Tip
+> > 内层内容，用于检查嵌套时边框、背景和图标是否正常。
+
 # h1 Heading 8-)
 ## h2 Heading
 ### h3 Heading
