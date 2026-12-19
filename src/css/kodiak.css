@@ -815,6 +815,7 @@ body.gallery main p > :is(img, a > img) {
 
 #blog-archive-search {
   flex: 1 1 12em;
+  text-overflow: ellipsis;
 }
 
 #blog-archive-search::placeholder {

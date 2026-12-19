@@ -23,11 +23,26 @@ eleventyComputed:
 <ul class="blog-posts">
   {% assign posts = collections.postsByCategory[cat] | reverse %}
   {% for post in posts %}
-    <li>
+    {% assign tags_str = "" %}
+    {% if post.data.tags %}
+      {% assign tags_str = post.data.tags | join: " " %}
+    {% endif %}
+    
+    {% assign kw_str = "" %}
+    {% if post.data.keywords %}
+      {% assign kw_str = post.data.keywords %}
+    {% endif %}
+    
+    <li 
+      data-tags="{{ tags_str | escape }}"
+      {% if post.data.keywords %}data-keywords="{{ kw_str | escape }}"{% endif %}
+    >
       <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%d %b %Y' }}</time>
-      <a href="{{ post.url }}">{{ post.data.title }}</a>
+      <div>
+        <a href="{{ post.url }}">{{ post.data.title }}</a>
+      </div>
     </li>
   {% endfor %}
 </ul>
 
-<script src="/js/blog-archive.js" defer></script>
+<script src="/js/blog.js" defer></script>
