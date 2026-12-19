@@ -1,0 +1,177 @@
+/* 默认：日间主题（Catppuccin Latte） */
+:root {
+	/* --prism-bg: #e6e9ef; */
+	/* --prism-bg: #f9f9fb; */
+	/* --prism-bg: #eff1f5; */
+    --prism-bg: var(--code-background-color);
+	--prism-text: #4c4f69;
+	--prism-muted: #7c7f93;
+
+	--prism-red: #d20f39;
+	--prism-peach: #fe640b;
+	--prism-yellow: #df8e1d;
+	--prism-green: #40a02b;
+	--prism-teal: #179299;
+	--prism-sky: #04a5e5;
+	--prism-blue: #1e66f5;
+	--prism-mauve: #8839ef;
+	--prism-pink: #ea76cb;
+}
+
+/* 夜间主题：跟随系统偏好自动切换（Catppuccin Macchiato） */
+@media (prefers-color-scheme: dark) {
+	:root {
+		/* --prism-bg: #1e2030; */
+		/* --prism-bg: #18191b; */
+		--prism-bg: var(--code-background-color);
+		--prism-text: #cad3f5;
+		--prism-muted: #939ab7;
+
+		--prism-red: #ed8796;
+		--prism-peach: #f5a97f;
+		--prism-yellow: #eed49f;
+		--prism-green: #a6da95;
+		--prism-teal: #8bd5ca;
+		--prism-sky: #91d7e3;
+		--prism-blue: #8aadf4;
+		--prism-mauve: #c6a0f6;
+		--prism-pink: #f5bde6;
+	}
+}
+
+code[class*="language-"],
+pre[class*="language-"] {
+	color: var(--prism-text);
+}
+
+:not(pre) > code[class*="language-"],
+pre[class*="language-"] {
+	background: var(--prism-bg);
+}
+
+/* https://prismjs.com/tokens.html */
+
+.token.keyword {
+	color: var(--prism-mauve);
+}
+
+.token.builtin {
+	color: var(--prism-red);
+}
+
+.token.class-name {
+	color: var(--prism-yellow);
+}
+
+.token.function {
+	color: var(--prism-blue);
+}
+
+.token.boolean,
+.token.number {
+	color: var(--prism-peach);
+}
+
+.token.string,
+.token.char {
+	color: var(--prism-green);
+}
+
+.token.symbol {
+	color: var(--prism-yellow);
+}
+
+.token.regex {
+	color: var(--prism-pink);
+}
+
+.token.url {
+	color: var(--prism-green);
+}
+
+.token.operator {
+	color: var(--prism-sky);
+}
+
+.token.variable {
+	color: var(--prism-text);
+}
+
+.token.constant {
+	color: var(--prism-peach);
+}
+
+.token.property {
+	color: var(--prism-blue);
+}
+
+.token.punctuation {
+	color: var(--prism-muted);
+}
+
+.token.important {
+	color: var(--prism-mauve);
+}
+
+.token.comment {
+	color: var(--prism-muted);
+	font-style: italic;
+}
+
+.token.tag {
+	color: var(--prism-blue);
+}
+
+.token.attr-name {
+	color: var(--prism-yellow);
+}
+
+.token.attr-value {
+	color: var(--prism-green);
+}
+
+.token.namespace {
+	color: var(--prism-yellow);
+}
+
+.token.prolog,
+.token.doctype {
+	color: var(--prism-mauve);
+}
+
+.token.cdata {
+	color: var(--prism-teal);
+}
+
+.token.entity {
+	color: var(--prism-red);
+}
+
+.token.atrule {
+	color: var(--prism-mauve);
+}
+
+.token.selector {
+	color: var(--prism-blue);
+}
+
+/* Diff */
+
+.token.deleted {
+	color: var(--prism-red);
+}
+
+.token.inserted {
+	color: var(--prism-green);
+}
+
+/* Other */
+
+.token.important,
+.token.bold {
+	font-weight: bold;
+}
+
+.token.italic {
+	font-style: italic;
+}
