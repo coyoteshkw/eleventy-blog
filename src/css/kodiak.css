@@ -818,6 +818,12 @@ body.gallery main p > :is(img, a > img) {
   text-overflow: ellipsis;
 }
 
+#blog-archive-search {
+  padding-left: 2.1rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E")
+    left 0.65rem center / 1rem 1rem no-repeat;
+}
+
 #blog-archive-search::placeholder {
   color: color-mix(in srgb, currentColor 70%, transparent);
 }
