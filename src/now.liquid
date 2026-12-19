@@ -1,0 +1,29 @@
+---
+title: Now
+layout: layouts/base.liquid
+eleventyNavigation:
+  key: Now
+  order: 5
+---
+<h1>Now</h1>
+<div id="mastodon-widget" data-acct="coyoteshkw@mastodon.social">加载中…</div>
+<script>
+(async () => {
+  const el = document.getElementById("mastodon-widget");
+  const acct = el.dataset.acct;
+  const cacheKey = `masto_now_${acct}`;
+  const cached = sessionStorage.getItem(cacheKey);
+  let statuses = cached ? JSON.parse(cached) : null;
+
+  if (!statuses) {
+    const acc = await fetch(`https://mastodon.social/api/v1/accounts/lookup?acct=${acct}`).then(r => r.json());
+    statuses = await fetch(`https://mastodon.social/api/v1/accounts/${acc.id}/statuses?limit=5&exclude_replies=true`).then(r => r.json());
+    sessionStorage.setItem(cacheKey, JSON.stringify(statuses));
+  }
+
+  el.innerHTML = statuses.map(s =>
+    `<article>${s.content}<a href="${s.url}" target="_blank" rel="noopener">${s.created_at.slice(0,10)}</a></article>`
+  ).join("");
+})();
+</script>
+
