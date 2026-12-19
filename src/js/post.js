@@ -314,3 +314,34 @@ github card的JS代码部分
 
   document.querySelectorAll(".card-github[data-repo]").forEach(loadCard);
 })();
+
+/* Copy code button | robertbirming.com */
+(() => {
+  if (!navigator.clipboard) return;
+
+  document.querySelectorAll("main pre").forEach((pre) => {
+    const wrap = document.createElement("div");
+    wrap.className = "code-wrap";
+    pre.before(wrap);
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "copy-code";
+    button.textContent = "Copy";
+    wrap.append(pre, button);
+
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(pre.innerText.trimEnd());
+        button.textContent = "Copied";
+        button.classList.add("is-copied");
+      } catch {
+        button.textContent = "Failed";
+      }
+      setTimeout(() => {
+        button.textContent = "Copy";
+        button.classList.remove("is-copied");
+      }, 1500);
+    });
+  });
+})();

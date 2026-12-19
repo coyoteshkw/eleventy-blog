@@ -551,3 +551,55 @@ html[data-theme="dark"] .card-github {
     background-color: #374151;
   }
 }
+
+/* Copy code button | robertbirming.com */
+.code-wrap {
+  position: relative;
+}
+
+.copy-code {
+  position: absolute;
+  inset-block-start: 0.5em; /* top: .5em */
+  inset-inline-end: 0.5em; /* right: .5em */
+  padding: 0.2em 0.6em;
+  font: inherit;
+  font-size: 0.8em;
+  color: color-mix(in srgb, var(--text-color), transparent 40%);
+  background-color: var(--background-color);
+  border: 1px solid color-mix(in srgb, var(--text-color), transparent 80%);
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 150ms ease, color 150ms ease;
+}
+
+/* 代码块hover时，tab聚焦到复制按钮时，点击复制后 */
+.code-wrap:hover .copy-code,
+.copy-code:focus-visible,
+.copy-code.is-copied {
+  opacity: 1;
+}
+
+/* 没有鼠标悬停能力的设备上如手机，按钮常驻显示 */
+@media (hover: none) {
+  .copy-code {
+    opacity: 1;
+  }
+}
+
+/* 支持悬停的设备上 */
+@media (hover: hover) {
+  .copy-code:hover {
+    color: var(--text-color);
+  }
+}
+
+.copy-code.is-copied {
+  color: var(--link-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-code {
+    transition: none;
+  }
+}
