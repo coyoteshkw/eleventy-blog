@@ -3,69 +3,80 @@ title: Now
 layout: layouts/base.liquid
 eleventyNavigation:
   key: Now
-  order: 5
+  order: 4
 ---
 <h1>Now</h1>
-<div id="mastodon-widget" data-acct="coyoteshkw@mastodon.social" data-tag="">加载中…</div>
-<script type="module">
-  const el = document.querySelector("#mastodon-widget");
-  const acct = (el?.dataset.acct ?? "").replace(/^@/, "");
-  const tag = (el?.dataset.tag ?? "").trim().toLowerCase();
-  const cacheKey = `masto_now_${acct}_${tag || "all"}`;
 
-  const fetchJson = async (url) => {
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return res.json();
-  };
+<section class="mastodon-now">
+  {% if mastodon and mastodon.size > 0 %}
+    <ul class="mastodon-list" style="list-style: none; padding: 0;">
+      {% for toot in mastodon %}
+        <li class="mastodon-item">
+          {% comment %} 内容展示 {% endcomment %}
+          {% if toot.spoiler != "" %}
+            <details class="admonition admonition-warning">
+              <summary class="admonition-title">{{ toot.spoiler }}</summary>
+              <div class="mastodon-content admonition-content">{{ toot.content }}</div>
+            </details>
+          {% else %}
+            <div class="mastodon-content">{{ toot.content }}</div>
+          {% endif %}
+          {% comment %} 附加媒体展示 {% endcomment %}
+          {% if toot.media.size > 0 %}
+            {% if toot.sensitive %}
+              <details>
+                <summary>敏感图片（点击展开）</summary>
+                <div class="mastodon-media">
+                  {% for img in toot.media %}
+                    <img src="{{ img.url }}" alt="{{ img.alt }}" loading="lazy" />
+                  {% endfor %}
+                </div>
+              </details>
+            {% else %}
+              <div class="mastodon-media">
+                {% for img in toot.media %}
+                  <img src="{{ img.url }}" alt="{{ img.alt }}" loading="lazy" />
+                {% endfor %}
+              </div>
+            {% endif %}
+          {% endif %}
 
-  const escapeAttr = (v = "") =>
-    String(v).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
+          <p class="mastodon-meta">
+            <a href="{{ toot.url }}" target="_blank" rel="noopener noreferrer">
+              <time datetime="{{ toot.createdAt }}">{{ toot.createdAt | slice: 0, 10 }}</time>
+            </a>
+          </p>
+          <hr/>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>暂无符合条件的嘟文，或构建时未能拉取到数据。</p>
+  {% endif %}
+</section>
 
-  try {
-    const cached = sessionStorage.getItem(cacheKey);
-    let statuses = cached ? JSON.parse(cached) : null;
+<style>
+/* Gallery
+   Add class_name: gallery to a post's settings,
+   and put images on consecutive lines */
+.mastodon-media:has(> img, > a > img) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(10em, 100%), 1fr));
+  gap: 0.5em;
+}
 
-    if (!statuses) {
-      const account = await fetchJson(
-        `https://mastodon.social/api/v1/accounts/lookup?acct=${encodeURIComponent(acct)}`
-      );
-      const raw = await fetchJson(
-        `https://mastodon.social/api/v1/accounts/${account.id}/statuses?limit=40&exclude_replies=true&exclude_reblogs=true`
-      );
-      statuses = tag
-        ? raw.filter((s) => s.tags?.some((t) => t.name?.toLowerCase() === tag))
-        : raw;
-      statuses = statuses.slice(0, 8);
-      sessionStorage.setItem(cacheKey, JSON.stringify(statuses));
-    }
+.mastodon-media:has(> img, > a > img) > br {
+  display: none;
+}
 
-    el.innerHTML = statuses.length
-      ? statuses
-          .map((s) => {
-            const imgs = (s.media_attachments ?? [])
-              .filter((m) => m.type === "image")
-              .map(
-                (m) =>
-                  `<img src="${escapeAttr(m.preview_url || m.url)}" alt="${escapeAttr(m.description || "")}" loading="lazy" />`
-              )
-              .join("");
+.mastodon-media:has(> img, > a > img) > em {
+  grid-column: 1 / -1;
+}
 
-            const body = s.spoiler_text
-              ? `<details><summary>${escapeAttr(s.spoiler_text)}</summary>${s.content}</details>`
-              : s.content;
-
-            const mediaBlock = imgs
-              ? s.sensitive
-                ? `<details><summary>敏感媒体（点击展开）</summary><div class="masto-media">${imgs}</div></details>`
-                : `<div class="masto-media">${imgs}</div>`
-              : "";
-
-            return `<article>${body}${mediaBlock}<a href="${escapeAttr(s.url)}" target="_blank" rel="noopener noreferrer">${s.created_at.slice(0, 10)}</a></article>`;
-          })
-          .join("")
-      : "<p>暂无带指定标签的嘟文。</p>";
-  } catch {
-    el.textContent = "暂时无法获取最新嘟文。";
-  }
-</script>
+.mastodon-media > :is(img, a > img) {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+</style>

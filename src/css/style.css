@@ -44,9 +44,9 @@ img, picture {
   gap: .5rem;
 }
 
-.home-posts time {
-  /* all: unset; */
-}
+/* .home-posts time {
+  all: unset;
+} */
 
 .home-posts li {
   display: grid;
