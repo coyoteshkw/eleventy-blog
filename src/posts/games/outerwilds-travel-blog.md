@@ -1,6 +1,6 @@
 ---
 date: 2026-09-06T23:36:00.000+08:00
-modDatetime: 2026-09-27T23:59:00.000+08:00
+modified: 2026-09-27T23:59:00.000+08:00
 title: 星际拓荒探索之旅
 featured: false
 draft: false

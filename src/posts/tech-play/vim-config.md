@@ -1,6 +1,6 @@
 ---
 date: 2026-10-21T19:03:20.000+08:00
-modDatetime: 2026-11-08T00:45:20.000+08:00
+modified: 2026-11-08T00:45:20.000+08:00
 title: 2026年，我的Vim配置介绍(而不是NeoVim)
 featured: false
 draft: false

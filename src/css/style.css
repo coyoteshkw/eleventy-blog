@@ -571,6 +571,18 @@ html[data-theme="dark"] .card-github {
   cursor: pointer;
   opacity: 0;
   transition: opacity 150ms ease, color 150ms ease;
+  /* 内部图标居中 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.copy-code svg {
+  transition: transform 250ms ease;
+}
+
+.copy-code:hover svg {
+  transform: scale(1.1);
 }
 
 /* 代码块hover时，tab聚焦到复制按钮时，点击复制后 */

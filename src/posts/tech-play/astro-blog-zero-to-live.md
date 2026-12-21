@@ -1,6 +1,6 @@
 ---
 date: 2026-06-21T18:26:20.000+08:00
-modDatetime: 2026-09-11T00:45:20.000+08:00
+modified: 2026-09-11T00:45:20.000+08:00
 title: 从零到上线，迁移和修改一个Astro博客全过程
 featured: true
 draft: false

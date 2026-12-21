@@ -367,6 +367,51 @@ export default function (eleventyConfig) {
 
   // Google 的 JSON-LD 结构化数据,为搜索引擎提供关于页面类型的明确信息
   eleventyConfig.addFilter("jsonify", (value) => JSON.stringify(value));
+  
+  // 文章阅读时长计算
+  eleventyConfig.addFilter("readingTime", (content = "") => {
+    // 去掉 HTML 标签与代码块干扰（可按需精简）
+    const plainText = content
+      .replace(/<pre[\s\S]*?<\/pre>/gi, " ")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&nbsp;/g, " ")
+      .trim();
+
+    // console.log('-----------')
+    // console.log(plainText)
+    const cjkMatches = plainText.match(/[\u4e00-\u9fff\u3400-\u4dbf]/g) || [];
+    const cjkCount = cjkMatches.length;
+
+    const nonCjkText = plainText.replace(/[\u4e00-\u9fff\u3400-\u4dbf]/g, " ");
+    const wordMatches = nonCjkText.match(/[A-Za-z0-9_]+(?:['’-][A-Za-z0-9_]+)*/g) || [];
+    const wordCount = wordMatches.length;
+
+    const minutes = Math.max(1, Math.ceil(cjkCount / 350 + wordCount / 220));
+    return `${minutes}`;
+  });
+  
+  // 根据最近更新的时间排序，如果没有modified，就按date排序
+  eleventyConfig.addFilter("sortByRecent", (posts = []) => {
+    const DATE_ONLY_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+    const toTime = (val) => {
+      if (!val) return 0;
+      let input = val;
+      if (typeof val === "string") {
+        const trimmed = val.trim();
+        // 如果日期不是ISO有时区格式，加上+8时区
+        input = DATE_ONLY_RE.test(trimmed) ? `${trimmed}T00:00:00+08:00` : trimmed;
+      }
+      const t = new Date(input).getTime();
+      return Number.isNaN(t) ? 0 : t;
+    };
+
+    return [...posts].sort((a, b) => {
+      const aTime = toTime(a.data?.modified ?? a.date);
+      const bTime = toTime(b.data?.modified ?? b.date);
+      return bTime - aTime;
+    });
+  });
 
   return {
     dir: {
