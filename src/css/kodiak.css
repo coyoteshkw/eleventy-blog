@@ -547,7 +547,7 @@ header img[src$="#avatar"] {
 /* Previous and next post
    In Bear's footer directive, start with:
    <div class="post-nav">{{ previous_post }} {{ next_post }}</div> */
-.post-nav {
+/*.post-nav {
   display: none;
 }
 
@@ -613,6 +613,7 @@ header img[src$="#avatar"] {
     text-decoration-thickness: 0.1em;
   }
 }
+*/
 
 /* Breadcrumb
    Start a page with a numbered list right under its title */

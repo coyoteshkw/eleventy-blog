@@ -14,6 +14,12 @@ You will like those projects!
 
 ---
 
+这里应该有一个u标签 <u>君要臣死，臣不得不死</u>
+
+这里应该有一个双下划线标签 <u class="double">总是是另一句话</u>
+
+谁不想要一个<span class="em">沾上去就会睡着的枕头</span>呢
+
 这里应该有一个剧透块。{% spoiler "我喜欢吃披萨" %}
 
 这里应该有一个折叠块

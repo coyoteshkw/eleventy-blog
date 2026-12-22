@@ -16,6 +16,7 @@ nav ul {
   gap: 1rem;
   list-style: none;
   padding: 0;
+  flex-wrap: wrap;
 }
 
 .post-tags {
@@ -615,3 +616,53 @@ html[data-theme="dark"] .card-github {
     transition: none;
   }
 }
+
+/* External link marker | robertbirming.com */
+
+main a[href^="http"]:not([href*="coyoteshkw.com"])::after {
+  /* 不换行空格 + 文本变体提示符，不要优先展示emoji */
+  content: "\00a0↗\FE0E";
+  display: inline-block;
+  font-family: system-ui, sans-serif;
+  font-size: 0.9em;
+  text-decoration: none;
+  /* 让箭头略微抬高 */
+  vertical-align: super;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--link-color), transparent 20%);
+}
+
+main a[href^="http"]:not([href*="coyoteshkw.com"]):has(img)::after {
+  content: none;
+}
+
+.post-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  
+  a {
+    margin-inline-end: 0;
+  }
+}
+
+main u {
+  text-underline-offset: 4px;
+}
+
+main u.double {
+  text-decoration-line: underline;
+  text-decoration-style: double;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+main .em {
+  -webkit-emphasis-style: filled circle;
+  -webkit-emphasis-position: under right;
+  -webkit-emphasis-color: var(--color-foreground);
+  text-emphasis: filled circle;
+  text-emphasis-color: var(--color-foreground);
+  text-emphasis-position: under right;
+}
+

@@ -19,14 +19,6 @@ layout: layouts/base.liquid
   </ul>
   {% endif %}
 
-  {% assign nextPost = collections.posts | getNextCollectionItem: page %}
-  {% assign prevPost = collections.posts | getPreviousCollectionItem: page %}
-
-  <nav class="post-nav">
-    {% if prevPost %}<a href="{{ prevPost.url }}">&larr; {{ prevPost.data.title }}</a>{% endif %}
-    {% if nextPost %}<a href="{{ nextPost.url }}">{{ nextPost.data.title }} &rarr;</a>{% endif %}
-  </nav>
-
   {% assign related = collections.posts | relatedPosts: page.url, tags, 5 %}
 
   {% if related.size > 0 %}
@@ -42,6 +34,18 @@ layout: layouts/base.liquid
     </ul>
   </section>
   {% endif %}
+
+  {% assign nextPost = collections.posts | getNextCollectionItem: page %}
+  {% assign prevPost = collections.posts | getPreviousCollectionItem: page %}
+
+  <nav class="post-nav">
+    {% if prevPost %}<a href="{{ prevPost.url }}" class="post-nav-prev"><span class="post-nav__arrow">&larr; </span><span class="post-nav__title">{{ prevPost.data.title }}</span></a>{% endif %}
+    {% if nextPost %}<a href="{{ nextPost.url }}" class="post-nav-next"><span class="post-nav__title">{{ nextPost.data.title }}</span><span class="post-nav__arrow"> &rarr;</span></a>{% endif %}
+  </nav>
+  
+  <div class="reply-email" style="margin-top: 1rem">
+    <a href="mailto:mailcoco.citrus803@passinbox.com?subject=Re:%20{{ title }}">Reply via email</a>
+  </div>
 
   {% comment %} JSON-LD 结构化数据,辅助搜索引擎 {% endcomment %}
   {% include "jsonld.liquid" %}
