@@ -61,7 +61,7 @@ Superpowers 是一套完整的软件开发方法论，它建立在一组可组�
 npx skills add obra/superpowers
 ```
 
-![这应该是早期版本，只有这几个skill](https://a692b0fb.cloudflare-imgbed-czl.pages.dev/file/1780756825853_image.png)
+![这应该是早期版本，只有这几个skill](https://img.055933.xyz/file/1780756825853_image.png)
 
 其中我12345都用了。1345最重要
 
@@ -82,7 +82,7 @@ npx skills add obra/superpowers
 
 **首先，我发现它默认使用的打卡方式是由用户自己填写章和节，并且格式很不明晰，这也暴露出我前期的需求分析不足。** 章和节都可以随意填写，创世纪只有50章你可以写读到了第100章，但是在数据库中是有插入圣经每一卷书的章节数的，我立即要求它做测试驱动，检查每个接口是否正常并且也需要测试边界值。这一次AI很详细地完成了任务，并且根据我的要求将章节的选择改为了数字选择器（或者叫网格选择器）。但是章和节之间的界限仍然不明确。最终我自己明确了需求：**在只填写一个章节时，展示一个节范围选择，有≥两个章节时，有两个节选择。不填的情况下默认为整章。AI完美地完成了这个需求，并且自动添加了不填的情况下默认选择已阅读整章的功能。并且为不同的情况添加了不同的打卡记录卡片样式。 **
 
-![单卷-多卷对比图](https://a692b0fb.cloudflare-imgbed-czl.pages.dev/file/1780760798411_image.png)
+![单卷-多卷对比图](https://img.055933.xyz/file/1780760798411_image.png)
 
 基础功能完成后，我准备先在Vercel上线再逐步改进。第一步就遭遇了滑铁卢，SQlite无法在Vercel上动态地增减数据，我必须使用云数据库。在AI的推荐下，我使用了[Turso](https://app.turso.tech/)，一个和SQlite相性很好的云数据库，并且有不错的免费额度，足够我和我可能的兄弟姐妹们使用。
 
@@ -101,4 +101,4 @@ npx skills add obra/superpowers
 ## 总结
 
 不省钱还是用CC吧，CC + DS也成，还是聪明多了。
-![有人在勤奋，有人在闲庭信步](https://a692b0fb.cloudflare-imgbed-czl.pages.dev/file/1780765471477_48acd9ed92b132cbea3eabdd3c4d68e5.png)
+![有人在勤奋，有人在闲庭信步](https://img.055933.xyz/file/1780765471477_48acd9ed92b132cbea3eabdd3c4d68e5.png)

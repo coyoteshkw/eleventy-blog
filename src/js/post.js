@@ -350,3 +350,47 @@ github card的JS代码部分
     });
   });
 })();
+
+/*
+为图片添加骨架屏加载态
+*/
+document.querySelectorAll("main article img").forEach((img) => {
+  if (img.closest(".img-box")) return;
+  // 同一段落里有多张图片时是横向画廊，不能包盒子（会破坏 p > img + img 选择器）
+  const p = img.closest("p");
+  // 检测p的直接子元素是否有多个img，是则跳过(横向画廊使用此技巧)
+  if (p && p.querySelectorAll(":scope > img").length > 1) return;
+  const box = document.createElement("div");
+  box.className = "img-box";
+  // 把img-box div插入到原本的img之前
+  img.parentNode.insertBefore(box, img);
+  // img已经存在时，appendChild会移动元素，而不是创建新元素
+  box.appendChild(img);
+});
+
+document.querySelectorAll("main article .img-box > img").forEach((img) => {
+  // img-box展位盒
+  const box = img.parentElement;
+  
+  const done = () => {
+    img.setAttribute("data-loaded", "true");
+    box.classList.add("is-loaded");
+  };
+  const error = () => {
+    box.classList.add("is-error");
+    // data-error-label="xxx"
+    box.dataset.errorLabel = img.alt?.trim() || '';
+    done(); // 撤除骨架屏/占位
+  };
+
+  if (img.complete) {
+    // 真的拿到图片了
+    if (img.naturalWidth > 0) done();
+    // 图片没高度那当然就是加载失败了
+    else error();
+    return;
+  }
+  // load在图片下载并解码完成后触发，error在图片加载完成但失败时触发
+  img.addEventListener("load", done, { once: true });
+  img.addEventListener("error", error, { once: true });
+});

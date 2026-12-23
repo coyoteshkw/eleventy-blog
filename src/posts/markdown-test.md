@@ -373,30 +373,3 @@ It converts "HTML", but keep intact partial entries like "xxxHTMLyyy" and so on.
 *here be dragons*
 :::
 
-<style>
-.fn {
-  font-size: 0.85em;
-  margin: 0.75em 0 1.25em;
-  padding-left: 1em;
-  /* 左侧竖线，区分于正文 */
-  /* border-left: 2px solid #ddd; */
-  color: #6b7280;
-}
-
-.fn p {
-  margin: 0;
-}
-
-.fn a {
-  text-decoration: none;
-}
-
-/* 让脚注标记看起来更轻量 */
-.fn-noteref {
-  font-size: 0.75em;
-  vertical-align: super;
-  text-decoration: none;
-  /* color: #888; */
-  /* color: #6b7280; */
-}
-</style>

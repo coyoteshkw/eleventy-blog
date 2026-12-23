@@ -683,7 +683,7 @@ blockquote:has(> :is(h1, h2, h3, h4, h5, h6):first-child) > :last-child {
 
 /* Image caption
    Add an *italic line* directly under an image */
-:where(p > img + em, p > img + br + em) {
+:where(p > img + em, p > img + br + em, p > .img-box + em) {
   display: block;
   margin-block-start: 0.6em;
   font-size: 0.875em;
@@ -696,7 +696,7 @@ blockquote:has(> :is(h1, h2, h3, h4, h5, h6):first-child) > :last-child {
 /* Polaroid
    Add #polaroid to an image, with an optional *italic line* below:
    ![Alt text](photo.jpg#polaroid) */
-p:has(> img[src$="#polaroid"]) {
+p:has(img[src$="#polaroid"]) {
   --paper: #fff;
   width: fit-content;
   max-width: 100%;
@@ -708,25 +708,25 @@ p:has(> img[src$="#polaroid"]) {
 }
 
 @media (prefers-color-scheme: dark) {
-  p:has(> img[src$="#polaroid"]) {
+  p:has(img[src$="#polaroid"]) {
     --paper: #e7e4dd;
   }
 }
 
-p:has(> img[src$="#polaroid"]):has(> em) {
+p:has(img[src$="#polaroid"]):has(> em) {
   padding-block-end: 0.75em;
 }
 
-p:has(> img[src$="#polaroid"]) > img {
+p:has(img[src$="#polaroid"]) > img {
   display: block;
   border-radius: 0;
 }
 
-p:has(> img[src$="#polaroid"]) > br {
+p:has(img[src$="#polaroid"]) > br {
   display: none;
 }
 
-p:has(> img[src$="#polaroid"]) > em {
+p:has(img[src$="#polaroid"]) > em {
   display: block;
   min-height: 2.5em;
   margin: 0;

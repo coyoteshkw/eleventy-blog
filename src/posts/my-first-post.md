@@ -15,9 +15,11 @@ abc
 *Stockholm from above*
 
 
+<!-- ![Morning coffee on the balcony](/images/art2.jpeg) -->
 ![Morning coffee on the balcony](/images/art2.jpeg#polaroid)
 *Sunday, finally*
 
+<!-- ![Morning coffee on the balcony](/images/art2.jpeg) -->
 ![Morning coffee on the balcony](/images/art2.jpeg#frame)
 *Sunday, finally*
 
@@ -31,3 +33,4 @@ abc
 > Do not feed the bear.
 
 [![Home](/images/art2.jpeg#avatar)](/)
+<!-- [![Home](/images/art2.jpeg)](/) -->

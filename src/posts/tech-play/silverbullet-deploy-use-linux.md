@@ -173,9 +173,8 @@ SB的基础使用和普通的markdown笔记软件没有区别，首页自带一�
 
 和Obsidian/tiddlywiki一样有双向链接语法 `[[link]]`，可以快速连接到另一篇文章并且反查
 
-:::image-figure[双链展示]
 ![image.png](https://img.055933.xyz/file/1786874329061_image.png)
-:::
+*双链展示*
 
 关于最有用的组件/查询语法，可以看他们[官网](https://silverbullet.md/)，它们官网也是用SB搭建的，由于本质上编辑器，所以无法用沉浸式翻译或KISS翻译来做双语，只能直接看原文啦
 

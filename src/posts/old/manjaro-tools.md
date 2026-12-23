@@ -23,13 +23,13 @@ category: 折腾
 
 缺点：在我的电脑上总是出现各种小毛病，目前 yaourt 以及 yay 以及一些比较著名的软件总是装不上，不知道是我的问题还是官方不再维护，但那也不该不能下载啊？
 
-![文件损坏](https://s1.ax1x.com/2018/10/03/i3rpcR.png)
+<!-- ![文件损坏](https://s1.ax1x.com/2018/10/03/i3rpcR.png) -->
 
 ### 没怎么用过的 pip
 
 不得不说 pacman 尽管在这我这里有诸多毛病，但是我还是最喜欢用它，也许只是习惯了吧，又或者毕竟配了那么久的源出了那么多的事，系统重装了 2 次，不用用简直对不起自己的良心。
 
-![配图](https://timgsa.baidu.com/timg?image&quality=80&size=b9999_10000&sec=1538575717824&di=42bb42ca5053e39649d167c4422aeb12&imgtype=0&src=http%3A%2F%2F02.imgmini.eastday.com%2Fmobile%2F20170808%2F20170808221127_90f921b1804643312e9673869cc8c8c8_8.jpeg)
+<!-- ![配图](https://timgsa.baidu.com/timg?image&quality=80&size=b9999_10000&sec=1538575717824&di=42bb42ca5053e39649d167c4422aeb12&imgtype=0&src=http%3A%2F%2F02.imgmini.eastday.com%2Fmobile%2F20170808%2F20170808221127_90f921b1804643312e9673869cc8c8c8_8.jpeg) -->
 
 但真实原因是我高估了 arch 系统，一直以为 pip 无法使用，不过事实证明完全可以，我拿来安装了一个命令行版本的网易云，不过由于是命令行版本，所以其他系统上能使用的别的软件这里是否会导致死机我拿不准。
 
@@ -86,7 +86,7 @@ Windows 系统上常用，后来运行出错了闲置，在 Manjaro 中用来替
 
 不多解释。
 
-![还我血汗钱](https://timgsa.baidu.com/timg?image&quality=80&size=b9999_10000&sec=1538577181813&di=660e5efbcb54d9bbe11b24dbcc7aa221&imgtype=0&src=http%3A%2F%2Fimg0.178.com%2Fnews%2F201603%2F250972361654%2F250972638312.jpg)
+<!-- ![还我血汗钱](https://timgsa.baidu.com/timg?image&quality=80&size=b9999_10000&sec=1538577181813&di=660e5efbcb54d9bbe11b24dbcc7aa221&imgtype=0&src=http%3A%2F%2Fimg0.178.com%2Fnews%2F201603%2F250972361654%2F250972638312.jpg) -->
 
 **3. Bilibili**
 

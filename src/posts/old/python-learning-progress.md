@@ -19,7 +19,7 @@ description: 简明 Python 教程学习进度记录
 
 之前放一张图片：
 
-![PKe5NQ.md.png](https://s1.ax1x.com/2018/07/13/PKe5NQ.md.png)
+<!-- ![PKe5NQ.md.png](https://s1.ax1x.com/2018/07/13/PKe5NQ.md.png) -->
 
 `书籍名称：简明 Python 教程`
 
@@ -37,4 +37,4 @@ END
 
 暖一下场：
 
-![我骗你的](https://s1.ax1x.com/2018/07/13/PKeLuV.png)
+<!-- ![我骗你的](https://s1.ax1x.com/2018/07/13/PKeLuV.png) -->

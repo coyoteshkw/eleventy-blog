@@ -33,6 +33,7 @@
     "@11ty/eleventy-fetch": "^6.0.1",
     "@11ty/eleventy-plugin-rss": "^3.1.0",
     "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
+    "@mdit/plugin-img-lazyload": "^1.1.5",
     "markdown-it-admonitions": "^0.3.1"
   }
 }
