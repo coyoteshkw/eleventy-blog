@@ -275,7 +275,7 @@ github card的JS代码部分
 
   // 请求并渲染单张卡片
   async function loadCard(card) {
-    const GITHUB_TOKEN = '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'
+    const GITHUB_TOKEN = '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'
     const repo = card.dataset.repo;
     if (!repo) return;
 
@@ -394,3 +394,44 @@ document.querySelectorAll("main article .img-box > img").forEach((img) => {
   img.addEventListener("load", done, { once: true });
   img.addEventListener("error", error, { once: true });
 });
+
+(function () {
+  const staticToc = document.getElementById('toc_main');
+  if (!staticToc) return;
+
+  // 1. 读出静态目录的链接和对应标题
+  const links = [...staticToc.querySelectorAll('ol a[href^="#"]')];
+  const headings = links.map(function (a) {
+    const id = decodeURIComponent(a.getAttribute('href').slice(1));
+    return document.getElementById(id);
+  });
+  if (!links.length) return;
+
+  // 2. 克隆成浮动目录
+  const box = document.createElement('nav');
+  box.id = 'floating_toc';
+  links.forEach(function (a) {
+    const clone = document.createElement('a');
+    clone.href = a.getAttribute('href');
+    clone.textContent = a.textContent.trim();
+    box.appendChild(clone);
+  });
+  document.body.appendChild(box);
+  const floatLinks = [...box.children];
+
+  // 3. 滚动时显示并高亮当前章节
+  function update() {
+    box.classList.toggle('visible', window.scrollY > 200);
+    let current = 0;
+    headings.forEach(function (h, i) {
+      if (h && h.getBoundingClientRect().top <= 100) current = i;
+    });
+    floatLinks.forEach(function (a, i) {
+      a.classList.toggle('active', i === current);
+    });
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+

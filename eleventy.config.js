@@ -12,6 +12,59 @@ import admonitionPlugin from 'markdown-it-admonitions';
 import { imgLazyload } from "@mdit/plugin-img-lazyload";
 // import { markdownItImageSize } from "markdown-it-image-size";
 
+function slugify(str) {
+  return str
+    .toLowerCase()
+    .trim()
+    .replace(/<[^>]+>/g, '')
+    .replace(/[^a-z0-9\s-]/g, ' ')   // 只保留英文数字；想保留中文改成 /[^\p{L}\p{N}\s-]/gu
+    .replace(/[\s-]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function getHeadings(html, tags) {
+  const list = [];
+  const re = /<([a-zA-Z][\w-]*)\b[^>]*>(.*?)<\/\1>/g;
+  let m;
+  while ((m = re.exec(html)) !== null) {
+    if (tags.includes(m[1])) {
+      list.push({ tag: m[1], text: m[2].replace(/<[^>]+>/g, '').trim() });
+    }
+  }
+  return list;
+}
+
+function makeId(text, index, used) {
+  let id = slugify(text) || `section-${index + 1}`;  // 中文标题兜底
+  if (used.includes(id)) id = `${id}-${index}`;       // 重复标题去重
+  used.push(id);
+  return id;
+}
+
+// 根据标题级别把扁平列表转成树
+function buildTree(items) {
+  const root = { level: 0, children: [] };
+  const stack = [root];
+  items.forEach(function (item) {
+    const node = { ...item, children: [] };
+    while (stack.length > 1 && stack[stack.length - 1].level >= node.level) {
+      stack.pop();
+    }
+    stack[stack.length - 1].children.push(node);
+    stack.push(node);
+  });
+  return root.children;
+}
+
+function renderTree(nodes) {
+  if (!nodes.length) return '';
+  return '<ol>' + nodes.map(function (n) {
+    return `<li><a href="#${n.id}">${n.text}</a>${renderTree(n.children)}</li>`;
+  }).join('') + '</ol>';
+}
+
+const TOC_TAGS = ['h2', 'h3'];   // 哪些标题进目录
+
 export default function (eleventyConfig) {
   // mdLib即是11ty内部自带的markdown-it实例
   eleventyConfig.amendLibrary("md", (mdLib) => {
@@ -419,6 +472,39 @@ export default function (eleventyConfig) {
       const aTime = toTime(a.data?.modified ?? a.date);
       const bTime = toTime(b.data?.modified ?? b.date);
       return bTime - aTime;
+    });
+  });
+  
+  // 生成静态目录
+  eleventyConfig.addFilter('toc', function (content) {
+    const headings = getHeadings(content, TOC_TAGS);
+    if (headings.length < 2) return '';
+
+    const used = [];
+    // 先按文档顺序分配 id，必须和 autoids 完全一致
+    const items = headings.map(function (h, i) {
+      return {
+        text: h.text,
+        level: Number(h.tag[1]),          // h2 → 2，h3 → 3
+        id: makeId(h.text, i, used)
+      };
+    });
+
+    return `<details id="toc_main" open>
+      <summary>目录</summary>
+      ${renderTree(buildTree(items))}
+    </details>`;
+  });
+
+  // 给正文标题加 id，和上面用同一套规则
+  eleventyConfig.addFilter('autoids', function (content) {
+    const used = [];
+    let i = 0;
+    return content.replace(/<(h[1-6])>(.*?)<\/\1>/g, function (m, tag, text) {
+      if (!TOC_TAGS.includes(tag)) return m;
+      const id = makeId(text.replace(/<[^>]+>/g, '').trim(), i, used);
+      i++;
+      return `<${tag} id="${id}">${text}</${tag}>`;
     });
   });
 

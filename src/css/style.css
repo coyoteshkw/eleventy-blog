@@ -799,3 +799,28 @@ article .img-box.is-error::after {
     transition: none;
   }
 }
+
+/* 静态目录 */
+#toc_main { margin: 1.5rem 0; padding: .75rem 1rem; border: 1px solid #ddd; border-radius: 8px; }
+#toc_main summary { cursor: pointer; font-weight: 600; }
+#toc_main ol { margin: .5rem 0 0; padding-left: 1.25rem; }
+#toc_main a { color: inherit; text-decoration: none; }
+#toc_main a:hover { text-decoration: underline; }
+#toc_main ol ol { padding-left: 1.25rem; margin: .25rem 0; font-size: .95em; }
+
+
+/* 浮动目录 */
+#floating_toc {
+  position: fixed; right: 16px; top: 80px; width: 200px;
+  max-height: calc(100vh - 120px); overflow: auto;
+  display: none; padding: .5rem; font-size: 13px;
+  background: #fff; border: 1px solid #ddd; border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .08);
+}
+#floating_toc.visible { display: block; }
+#floating_toc a { display: block; padding: 4px 8px; color: #444; text-decoration: none; border-left: 2px dashed #ccc; }
+#floating_toc a.active { background: #e8f0ff; color: #1a56db; font-weight: 600; }
+
+@media (max-width: 1200px) { #floating_toc { display: none !important; } }
+@media print { #floating_toc, #toc_main { display: none !important; } }
+

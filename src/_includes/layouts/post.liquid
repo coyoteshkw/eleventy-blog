@@ -7,6 +7,8 @@ layout: layouts/base.liquid
   {% if modified %} · <time datetime="{{ modified | date: '%Y-%m-%d' }}">~ {{ modified  | date: '%Y-%m-%d' }}</time>{% endif %} · <span class="time">{{ content | readingTime }} 分钟阅读</span>
   
 
+  {{ content | toc }}
+  {{ content | autoids }}
   {{ content }}
 
   {% if tags %}
