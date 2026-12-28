@@ -116,4 +116,4 @@ keywords: bible
 > ...
 > 它要求我们认识到，这场大战不是在引人注目的战场，而是在普通人的内心展开。每天早晨当我们睁开双眼，感到这一天的压力蜂拥而至时，我们必须决定自己希望做什么样的不朽者。
 
-![手绘十字架、爱心、礼物盒与文字“I know less You love more 2026.christmas day”的简笔画](/media/20261228-73b4a7010c56.webp)
+![手绘十字架、爱心、礼物盒与文字“I know less You love more 2026.christmas day”的简笔画](/media/doodles/20261228-73b4a7010c56.webp)

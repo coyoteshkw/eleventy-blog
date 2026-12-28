@@ -99,6 +99,9 @@ collections:
     label_singular: Gallery Item
     folder: /src/gallery
     extension: md
+    # 子文件夹
+    media_folder: /src/media/gallery
+    public_folder: /media/gallery
     slug:
       editable: true
     fields:
@@ -152,6 +155,9 @@ singletons:
   - name: doodles
     label: Doodles
     file: src/doodles.md
+    # 子文件夹
+    media_folder: /src/media/doodles
+    public_folder: /media/doodles
     fields:
       - { label: Title, name: title, widget: string }
       - { label: Description, name: description, widget: string }

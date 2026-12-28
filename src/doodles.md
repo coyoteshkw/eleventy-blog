@@ -5,7 +5,7 @@ images:
   - src: /media/20261227-c839a70b7c14.webp
     alt: 黄色水桶的扁平图标，带深蓝色轮廓、弧形提手和浅青色桶口。
     caption: 一个水桶🪣
-  - src: /media/20261228-73b4a7010c56.webp
+  - src: /media/doodles/20261228-73b4a7010c56.webp
     alt: ''
     caption: 一份礼物
   - src: /media/christ-at-the-column-by-antonello-da-messina-louvre-rf-1992.jpg
