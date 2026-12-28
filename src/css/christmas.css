@@ -492,21 +492,33 @@ img[src$="#frame"] {
 /* Gallery
    Add class_name: gallery to a post's settings,
    and put images on consecutive lines */
-body.gallery main p:has(> img, > a > img) {
+body.gallery main p:has(> img, > a > img),
+body.gallery main div.gallery:has(> img, > a > img, > figure) {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(10em, 100%), 1fr));
   gap: 0.5em;
 }
 
-body.gallery main p:has(> img, > a > img) > br {
+body.gallery main p:has(> img, > a > img) > br,
+body.gallery main div.gallery:has(> img, > a > img, > figure) > br{
   display: none;
 }
 
-body.gallery main p:has(> img, > a > img) > em {
+body.gallery main p:has(> img, > a > img) > em,
+body.gallery main div.gallery:has(> img, > a > img, > figure) > em {
   grid-column: 1 / -1;
 }
 
 body.gallery main p > :is(img, a > img) {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* div.gallery 里 figure 内的 img */
+body.gallery main div.gallery > figure > img,
+body.gallery main div.gallery > figure > a > img {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;

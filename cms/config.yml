@@ -155,4 +155,16 @@ singletons:
     fields:
       - { label: Title, name: title, widget: string }
       - { label: Description, name: description, widget: string }
+      - label: Images
+        name: images
+        widget: image
+        multiple: true
+        # 可选限制：一次最少/最多选几张、只接收特定格式
+        # min: 1
+        # max: 20
+        # accept: image/webp
+        fields:
+          - src
+          - { name: alt, widget: string, use_ai: true }
+          - { name: caption, widget: string, hint: "直接显示在图片下方的图注" }
       - { label: Body, name: body, widget: richtext, image_fields: [src, { name: alt, widget: string, use_ai: true }, { name: caption, hint: "直接显示在图片下方的图注" }] }
