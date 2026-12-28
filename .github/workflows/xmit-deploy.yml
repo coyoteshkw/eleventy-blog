@@ -29,7 +29,7 @@ jobs:
         run: pnpm run build # 这通常是 "npx @11ty/eleventy"，输出到 _site 目录
 
       - name: Deploy to xmit
-        run: npx @xmit.co/xmit "$XMIT_SITE" _site
+        run: pnpm dlx @xmit.co/xmit "$XMIT_SITE" _site
         env:
           XMIT_KEY: ${{ secrets.XMIT_KEY }}
           XMIT_SITE: coyoteshkw.madethis.site@892 # ⚠️ 必须修改这里
