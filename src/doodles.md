@@ -53,6 +53,9 @@ images:
   - src: /media/doodles/20261228-515f60f05f49.webp
     alt: ''
     caption: ''
+  - src: /media/doodles/20261228-a47a4d33b5c2.webp
+    alt: ''
+    caption: ''
   - src: /media/doodles/20261228-23a6075cbf9a.webp
     alt: ''
     caption: ''
