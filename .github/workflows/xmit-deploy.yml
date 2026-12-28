@@ -1,0 +1,37 @@
+name: Deploy to xmit
+
+on:
+  push:
+    branches: [ main ] # 当推送到 main 分支时触发，根据你的默认分支调整
+  workflow_dispatch: # 允许你在GitHub Actions页面手动触发部署
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          # 如果想加速依赖安装，可以启用缓存（但有博主反馈有时不启用反而更快）
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile # 使用 --frozen-lockfile 确保依赖版本一致
+
+      - name: Build site
+        run: pnpm run build # 这通常是 "npx @11ty/eleventy"，输出到 _site 目录
+
+      - name: Deploy to xmit
+        run: npx @xmit.co/xmit "$XMIT_SITE" _site
+        env:
+          XMIT_KEY: ${{ secrets.XMIT_KEY }}
+          XMIT_SITE: coyoteshkw.madethis.site@892 # ⚠️ 必须修改这里
