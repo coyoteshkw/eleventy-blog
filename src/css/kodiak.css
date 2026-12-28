@@ -4,11 +4,28 @@
 * Robert Birming | robertbirming.com
 */
 
+@font-face {
+  font-family: "Rubik";
+  src: url("/assets/fonts/Rubik-VariableFont_wght.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 如果你还有斜体可变字体，再补这一段 */
+@font-face {
+  font-family: "Rubik";
+  src: url("/assets/fonts/Rubik-Italic-VariableFont_wght.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light dark;
   --width: 65ch;
-  --font-main: Tahoma, Verdana, sans-serif;
-  --font-secondary: Verdana, sans-serif;
+  --font-main: Rubik, Tahoma, Verdana, sans-serif;
+  --font-secondary: Rubik, Verdana, sans-serif;
   --font-scale: 1rem;
   --background-color: #fcfcfa;
   --heading-color: #1c1917;
@@ -140,10 +157,10 @@ main :where(ul, ol):not([class]) > :where(li) + :where(li) {
 
 blockquote {
   margin-inline: 0;
-  padding-inline-start: 1.25em;
-  border-inline-start: 2px solid color-mix(in srgb, currentColor 40%, transparent);
+  padding-inline-start: 1em;
+  border-inline-start: 4px solid color-mix(in srgb, currentColor 40%, transparent);
   color: var(--blockquote-color);
-  font-style: italic;
+  /* font-style: italic; */
 }
 
 hr {

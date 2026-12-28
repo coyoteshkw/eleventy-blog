@@ -3,12 +3,14 @@ layout: layouts/base.liquid
 ---
 <article class="content">
   <h1>{{ title }}</h1>
+  {% comment %} 当创建日期和修改日期相同时不显示修改日期 {% endcomment %}
+  {% assign date_str = date | date: '%Y-%m-%d' %}
+  {% assign modified_str = modified | date: '%Y-%m-%d' %}
   {% if date %}<time datetime="{{ date | date: '%Y-%m-%d' }}">+ {{ date | date: '%Y-%m-%d' }}</time>{% endif %}
-  {% if modified %} · <time datetime="{{ modified | date: '%Y-%m-%d' }}">~ {{ modified  | date: '%Y-%m-%d' }}</time>{% endif %} · <span class="time">{{ content | readingTime }} 分钟阅读</span>
+  {% if modified and modified != '' and modified_str != date_str %} · <time datetime="{{ modified | date: '%Y-%m-%d' }}">~ {{ modified  | date: '%Y-%m-%d' }}</time>{% endif %} · <span class="time">{{ content | readingTime }} 分钟阅读</span>
   
 
   {{ content | toc }}
-  {{ content | autoids }}
   {{ content }}
 
   {% if tags %}

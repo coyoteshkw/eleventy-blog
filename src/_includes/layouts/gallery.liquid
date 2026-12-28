@@ -4,7 +4,8 @@ layout: layouts/base.liquid
 <article class="gallery-item">
   <h1>{{ title }}</h1>
   {% if image %}
-    {% image image, title %}
+    {% assign img_src = image | galleryPathFix %}
+    {% image img_src, title %}
   {% endif %}
   <div class="gallery-content">
     {{ content }}

@@ -1,0 +1,158 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: coyoteshkw/eleventy-blog
+  local_backend: true
+
+media_folder: /src/media
+public_folder: /media
+media_libraries:
+  default:
+    config:
+      metadata: true   # 开启图片元数据编辑功能
+  all:
+    slugify_filename: true # 文件名处理
+    filename_template: '{{year}}{{month}}{{day}}-{{uuid_short}}'
+    transformations:
+      raster_image: # original format
+        format: webp # new format, only `webp` is supported
+        quality: 85 # integer between 0 and 100, default: 85
+      svg:
+        optimize: true # default: false
+
+collections:
+  - name: posts
+    label: Posts
+    label_singular: Post
+    folder: /src/posts
+    # 可排序的属性
+    sortable_fields:
+      fields: [title, date, tags, draft]  # 允许用户手动排序的字段
+      default:
+        field: date
+        direction: descending  # 从新到旧
+    # 定制表格视图的列
+    table_columns:
+      - title
+      - { field: date, label: 发布日期 }
+      - { field: draft, label: 草稿 }
+      - { field: tags, label: 标签 }
+      - { field: keywords, label: 关键词 }
+    # 窄屏上的列表视图
+    summary: '{{title}} · {{tags}}'
+    view_filters:
+      - label: 仅草稿
+        field: draft
+        pattern: true            # 匹配 draft 为 true 的条目
+      - label: 已发布
+        field: draft
+        pattern: false            # 匹配 draft 为 true 的条目
+    view_groups:
+      - label: 按年份
+        field: date
+        pattern: '\d{4}'            # 提取日期中的四位年份作为组名
+      - label: 未来发布
+        field: date
+        gte: '{{today}}'
+      - label: Categories
+        field: category
+    search_fields: [title, description, tags]
+    nested:
+      depth: 3
+      summary: '{{title}}'
+      subfolders: false
+    meta:
+      path:
+        index_file: index
+    slug:
+      editable: true
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: string, required: false }
+      - { label: Date, name: date, widget: datetime, input_timezone: 'Asia/Shanghai', output_utc: false }
+      - { label: Modified, name: modified, widget: datetime, auto_now: ['update'], input_timezone: 'Asia/Shanghai', output_utc: false }
+      - { label: Tags, name: tags, widget: list, required: false }
+      - { label: Featured, name: featured, widget: boolean, default: false }
+      - { label: Draft, name: draft, widget: boolean, default: false }
+      - { label: Category, name: category, widget: select, multiple: true, required: false, options: [随笔, 游戏, 折腾, 技术笔记] }
+      - { label: Keywords, name: keywords, widget: string, required: false, hint: "用空格或逗号分隔，例如：a b c" }
+      - { label: Body, name: body, widget: richtext, image_fields: [src, { name: alt, widget: string, use_ai: true }, { name: caption, hint: "直接显示在图片下方的图注" }] }
+      # - label: Body
+      #   name: body
+      #   widget: richtext
+      #   image_fields:
+      #     - src
+      #     - { name: alt, use_ai: true }
+  - name: pages
+    label: Pages
+    files:
+      - name: about
+        label: About
+        file: src/about.md
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Description, name: description, widget: string, required: false }
+          - { label: Body, name: body, widget: richtext }
+  - name: gallery
+    label: Gallery
+    label_singular: Gallery Item
+    folder: /src/gallery
+    extension: md
+    slug:
+      editable: true
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime, type: date }
+      - label: Image
+        name: image
+        widget: image
+        required: false
+        hint: "相对于项目根目录的图片路径，例如 ./src/media/art2.jpeg；供 eleventy-img 读取，不要改成 /media/... 路径"
+      # - { label: Body, name: body, widget: richtext, image_fields: [src, { name: alt, widget: string, use_ai: true }, { name: title, hint: "鼠标悬停时显示的提示文字" }, { name: link, hint: "点击图片后跳转的网址" }, { name: caption, hint: "说明文字：直接显示在图片下方的图注" }] }
+      - { label: Body, name: body, widget: richtext, image_fields: [src, { name: alt, widget: text, use_ai: true }, { name: caption, hint: "直接显示在图片下方的图注" }] }
+      
+singletons:
+  - name: site
+    label: Site settings
+    icon: settings
+    file: src/_data/site.json
+    format: json
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: string }
+      - { label: URL, name: url, widget: string }
+      - { label: Author, name: author, widget: string }
+
+  - name: nav
+    label: Navigation
+    icon: menu
+    file: src/_data/nav.json
+    format: raw
+    fields:
+      - name: body
+        label: Navigation JSON
+        widget: code
+        output_code_only: true
+        allow_language_selection: false
+        default_language: json
+
+  - name: sleep
+    label: Sleep records
+    file: src/_data/sleep.csv
+    format: raw
+    fields:
+      - name: body
+        label: Sleep CSV
+        widget: code
+        output_code_only: true
+        allow_language_selection: false
+        default_language: csv
+        
+  - name: doodles
+    label: Doodles
+    file: src/doodles.md
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: string }
+      - { label: Body, name: body, widget: richtext, image_fields: [src, { name: alt, widget: string, use_ai: true }, { name: caption, hint: "直接显示在图片下方的图注" }] }

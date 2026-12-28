@@ -42,8 +42,14 @@
   {%- if ogImageUrl %}
   <meta name="twitter:image" content="{{ ogImageUrl }}">
   {%- endif %}
+  
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg")} />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png")} />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png")} />
+
   <link rel="stylesheet" href="/css/normalize.css">
-  <link rel="stylesheet" href="/css/kodiak.css">
+  {% comment %} <link rel="stylesheet" href="/css/kodiak.css"> {% endcomment %}
+  <link rel="stylesheet" href="/css/christmas.css">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/admonitions.css">
   {% comment %} for code highlight {% endcomment %}
@@ -67,34 +73,26 @@
   <footer>
     <p>&copy; {{ "now" | date: "%Y" }} {{ site.title }}. <a href="/feed.xml">RSS Feed</a></p>
     <div id="statuscafe">
-      <div id="statuscafe-username"></div>
-      <div id="statuscafe-content"></div>
+      <div id="statuscafe-username">
+        <a href="https://status.cafe/users/coyoteshkw" target="_blank">{{ status.author }}</a>
+        {{ status.face }} {{ status.timeAgo }}
+      </div>
+      <div id="statuscafe-content">{{ status.content }}</div>
     </div>
-    <script src="https://status.cafe/current-status.js?name=coyoteshkw" defer></script>
-    <style>
-      /* #statuscafe { */
-        /* padding: .5em; */
-        /* background-color: azure; */
-        /* border: 1px solid var(--muted-color); */
-        /* } */
-      /* #statuscafe-username { */
-        /* margin-bottom: .5em; */
-      /* } */
-      /* #statuscafe-content { */
-        /* margin: 0 1em 0.5em 1em; */
-      /* } */
-    </style>
   </footer>
 
   <script src="/js/main.js" defer></script>
   
-  <script src="https://amytrieslife.com/desktop-cat/v1/desktop-cat.js" defer></script>
-  <amy-desktop-cat id="myDesktopCat" size="60"></amy-desktop-cat>
+  {% comment %} <script src="https://amytrieslife.com/desktop-cat/v1/desktop-cat.js" defer></script> {% endcomment %}
+  <script src="/js/desktop-cat.js" defer></script>
+  <amy-desktop-cat id="myDesktopCat" size="70"></amy-desktop-cat>
   <script>
     document.querySelector('#myDesktopCat').messages = [
       'mrrp!',
     ];
   </script>
-
+  {% comment %} christmas! {% endcomment %}
+  <script type="module" src="/snow-fall.js"></script>
+  <snow-fall></snow-fall>
 </body>
 </html>

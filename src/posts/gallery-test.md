@@ -1,6 +1,13 @@
 ---
 title: gallery test
-category: 随笔
+description: ''
+date: 2026-12-27T23:14:00+08:00
+tags: []
+featured: false
+draft: true
+category:
+  - 随笔
+keywords: ''
 ---
 
 <!-- <div class="gallery">
@@ -22,9 +29,9 @@ category: 随笔
     /> 
 </div> -->
 
-![First photo](/images/art2.jpeg)
+![First photo](/media/art2.jpeg)
 ![First photo](https://img.055933.xyz/random?type=img)
-![First photo](/images/art2.jpeg)
+![First photo](/media/art2.jpeg)
 
 <style>
 main p:has(> img + img) {

@@ -1,7 +1,7 @@
 ---
 date: 2026-10-21T19:03:20.000+08:00
 title: 摆脱偷数据，在Mac上爽玩本地输入法(鼠须管和fcitx5-rime)
-featured: true
+featured: false
 draft: true
 tags:
   - 终端

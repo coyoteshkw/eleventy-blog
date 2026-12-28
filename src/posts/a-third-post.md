@@ -35,4 +35,4 @@ eleventyConfig.addAsyncShortcode(
 );
 ```
 
-{% image "./src/images/art2.jpeg", "A sunrise over the mountains" %}
+{% image "./src/media/art2.jpeg", "A sunrise over the mountains" %}

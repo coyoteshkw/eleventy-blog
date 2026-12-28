@@ -9,7 +9,10 @@ export default {
       if (data.draft) {
         return false;
       }
-      return `/blog/${data.page.fileSlug}/`;
+      // filePathStem 形如 "/posts/essay/so-so-what"
+      const stem = data.page.filePathStem.replace(/^\/posts\//, "");
+      return `/posts/${stem}/`;
+      // return `/posts/${data.page.fileSlug}/`;
     },
     eleventyExcludeFromCollections: (data) => {
       // If draft is true, also exclude it from all collections (feed, sitemap, listings)

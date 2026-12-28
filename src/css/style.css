@@ -619,21 +619,29 @@ html[data-theme="dark"] .card-github {
 
 /* External link marker | robertbirming.com */
 
-main a[href^="http"]:not([href*="coyoteshkw.com"])::after {
-  /* 不换行空格 + 文本变体提示符，不要优先展示emoji */
-  content: "\00a0↗\FE0E";
+main a[href^="http"]:not([href*="coyoteshkw.madethis.site"]):not([href*="localhost"]):not([class])::after {
+  content: "";
   display: inline-block;
-  font-family: system-ui, sans-serif;
-  font-size: 0.9em;
-  text-decoration: none;
-  /* 让箭头略微抬高 */
-  vertical-align: super;
-  white-space: nowrap;
-  color: color-mix(in srgb, var(--link-color), transparent 20%);
+  width: 0.72em;
+  height: 0.72em;
+  margin-inline-start: 0.18em;
+  vertical-align: 0.12em; /* 替代 super，不撑高行框 */
+  background-color: color-mix(in srgb, var(--link-color), transparent 20%);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 11.5L11.5 4.5M6.5 4.5h5v5'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 11.5L11.5 4.5M6.5 4.5h5v5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-main a[href^="http"]:not([href*="coyoteshkw.com"]):has(img)::after {
+main a[href^="http"]:not([href*="coyoteshkw.madethis.site"]):not([href*="localhost"]):has(img)::after {
   content: none;
+}
+
+@media (max-width: 768px) {
+  main a[href^="http"]:not([href*="coyoteshkw.com"]):not([class])::after {
+    width: 0.65em;
+    height: 0.65em;
+    margin-inline-start: 0.12em;
+    vertical-align: 0.08em;
+  }
 }
 
 .post-nav {
@@ -693,7 +701,7 @@ main .em {
   /* color: #6b7280; */
 }
 
-/* 骨架屏：只作用于正文（article）里的图片 */
+/* =============== 骨架屏：只作用于正文（article）里的图片 ============= */
 article .img-box {
   position: relative;
   display: block;
@@ -814,13 +822,32 @@ article .img-box.is-error::after {
   position: fixed; right: 16px; top: 80px; width: 200px;
   max-height: calc(100vh - 120px); overflow: auto;
   display: none; padding: .5rem; font-size: 13px;
-  background: #fff; border: 1px solid #ddd; border-radius: 8px;
+  background: transparent; border: 1px solid #ddd; border-radius: 8px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, .08);
 }
 #floating_toc.visible { display: block; }
-#floating_toc a { display: block; padding: 4px 8px; color: #444; text-decoration: none; border-left: 2px dashed #ccc; }
-#floating_toc a.active { background: #e8f0ff; color: #1a56db; font-weight: 600; }
+#floating_toc a { display: block; padding: 4px 8px; color: var(--muted-color); text-decoration: none; }
+#floating_toc a.active { color: var(--link-color); font-weight: 600; border-left: 2px solid var(--link-color); }
 
 @media (max-width: 1200px) { #floating_toc { display: none !important; } }
 @media print { #floating_toc, #toc_main { display: none !important; } }
 
+/* ======== 标题锚点样式 ======== */
+/* 默认隐藏或透明 */
+:is(h1, h2, h3, h4, h5, h6) a.header-anchor {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+/* 父元素 hover 时显示 */
+:is(h1, h2, h3, h4, h5, h6):hover a.header-anchor {
+  opacity: 1;
+}
+
+.related-posts ul {
+  padding-inline-start: 1.25em;
+}
+
+.big {
+  font-size: 3rem;
+}

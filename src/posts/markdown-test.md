@@ -98,7 +98,7 @@ With <abbr title="Eleventy">11ty</abbr> you can use
 > [!CAUTION]
 > 这是 Caution 类型。应显示深橙色/红色 caution 图标。
 
-## 自定义标题
+## 自定义标题 {.big}
 
 > [!NOTE] 自定义标题
 > 标题不应再显示默认的 “Note”，但图标仍应保留。

@@ -1,7 +1,7 @@
 ---
 date: 2026-07-29T23:13:20.000+08:00
 title: 网页版Obsidian——ignis部署与排坑
-featured: true
+featured: false
 draft: false
 tags:
   - obsidian
