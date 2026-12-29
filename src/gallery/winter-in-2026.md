@@ -48,4 +48,8 @@ images:
   - src: https://img.055933.xyz/file/1798531011836_IMG_20261221_150623.webp
     alt: 一只黑白相间的小猫在阳光下的水泥地上低头嗅闻，旁边是白色门板和红褐色墙面。
     caption: 小猫！
+videos:
+  - https://img.055933.xyz/file/1798530990496_3b84c7327fe03159.mp4
+  - https://img.055933.xyz/file/1798530980445_-3f6c31ccd35e8db.mp4
+  - https://img.055933.xyz/file/1798530985423_-49aec74e46b3459a.mp4
 ---

@@ -127,7 +127,7 @@ collections:
           - { name: caption, widget: string, hint: "直接显示在图片下方的图注" }
       - label: Video
         name: videos
-        widget: video
+        widget: file
         multiple: true
         required: false
       # - { label: Body, name: body, widget: richtext, image_fields: [src, { name: alt, widget: string, use_ai: true }, { name: title, hint: "鼠标悬停时显示的提示文字" }, { name: link, hint: "点击图片后跳转的网址" }, { name: caption, hint: "说明文字：直接显示在图片下方的图注" }] }
