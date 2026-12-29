@@ -5,6 +5,10 @@ backend:
   repo: coyoteshkw/eleventy-blog
   local_backend: true
 
+output:
+  # 空的可选字段不写入 front matter, auto_now不受此影响
+  omit_empty_optional_fields: true
+
 media_folder: /src/media
 public_folder: /media
 media_libraries:
@@ -106,14 +110,28 @@ collections:
       editable: true
     fields:
       - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: text, required: false }
       - { label: Date, name: date, widget: datetime, type: date }
-      - label: Image
-        name: image
+      - label: Cover
+        name: cover
         widget: image
+        hint: "这个条目很有些，嗯...短代码故事"
+      - label: Images
+        name: images
+        widget: image
+        multiple: true
         required: false
-        hint: "相对于项目根目录的图片路径，例如 ./src/media/art2.jpeg；供 eleventy-img 读取，不要改成 /media/... 路径"
+        fields:
+          - src
+          - { name: alt, widget: string, use_ai: true }
+          - { name: caption, widget: string, hint: "直接显示在图片下方的图注" }
+      - label: Video
+        name: videos
+        widget: video
+        multiple: true
+        required: false
       # - { label: Body, name: body, widget: richtext, image_fields: [src, { name: alt, widget: string, use_ai: true }, { name: title, hint: "鼠标悬停时显示的提示文字" }, { name: link, hint: "点击图片后跳转的网址" }, { name: caption, hint: "说明文字：直接显示在图片下方的图注" }] }
-      - { label: Body, name: body, widget: richtext, image_fields: [src, { name: alt, widget: text, use_ai: true }, { name: caption, hint: "直接显示在图片下方的图注" }] }
+      - { label: Body, name: body, widget: richtext, required: false, image_fields: [src, { name: alt, widget: text, use_ai: true }, { name: caption, hint: "直接显示在图片下方的图注" }] }
       
 singletons:
   - name: site

@@ -1,12 +1,29 @@
 ---
 layout: layouts/base.liquid
 ---
+{% comment %} 分为三部分：正文，简短的描述这个gallery的内容；图片：多图画廊；视频：本地视频或外链，通常是外链，不支持bilibili，那种需要嵌入的，那种需要额外处理的可以写在正文中，图片和视频的嵌入代码都写在正文的中间部分 {% endcomment %}
 <article class="gallery-item">
   <h1>{{ title }}</h1>
-  {% if image %}
-    {% assign img_src = image | galleryPathFix %}
+  {% if description %}<p>{{ description }}</p>{% endif %}
+  {% comment %} 头图cover {% endcomment %}
+  {% if cover %}
+    {% assign img_src = cover | galleryPathFix %}
     {% image img_src, title %}
   {% endif %}
+  {% comment %} 图片部分 {% endcomment %}
+  {% for img in images %}
+    <figure>
+      <img src="{{ img.src }}" alt="{{ img.alt }}" loading="lazy">
+      {% if img.caption %}<figcaption>{{ img.caption }}</figcaption>{% endif %}
+    </figure>
+  {% endfor %}
+  {% comment %} 视频部分 {% endcomment %}
+  {% if videos and videos != '' %}
+    {% for video in videos %}
+      <video src="{{ video }}" controls loading="lazy"></video>
+    {% endfor %}
+  {% endif %}
+  {% comment %} 正文部分 {% endcomment %}
   <div class="gallery-content">
     {{ content }}
   </div>

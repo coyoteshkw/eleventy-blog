@@ -10,8 +10,8 @@ eleventyNavigation:
   {% for item in collections.gallery reversed %}
   <div class="gallery-card">
     <a href="{{ item.url }}">
-      {% if item.data.image %}
-        {% assign img_src = item.data.image | galleryPathFix %}
+      {% if item.data.cover %}
+        {% assign img_src = item.data.cover | galleryPathFix %}
         {% image img_src, item.data.title %}
       {% endif %}
       <h2>{{ item.data.title }}</h2>
