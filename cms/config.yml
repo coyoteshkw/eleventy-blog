@@ -90,6 +90,7 @@ collections:
       #     - { name: alt, use_ai: true }
   - name: pages
     label: Pages
+    icon: note_stack
     files:
       - name: about
         label: About
@@ -100,8 +101,14 @@ collections:
           - { label: Body, name: body, widget: richtext }
   - name: gallery
     label: Gallery
+    icon: gallery_thumbnail
     label_singular: Gallery Item
     folder: /src/gallery
+    sortable_fields:
+      fields: [title, date]  # 允许用户手动排序的字段
+      default:
+        field: date
+        direction: descending  # 从新到旧
     extension: md
     # 子文件夹
     media_folder: /src/media/gallery
@@ -127,7 +134,7 @@ collections:
           - { name: caption, widget: string, hint: "直接显示在图片下方的图注" }
       - label: Video
         name: videos
-        widget: file
+        widget: video
         multiple: true
         required: false
       # - { label: Body, name: body, widget: richtext, image_fields: [src, { name: alt, widget: string, use_ai: true }, { name: title, hint: "鼠标悬停时显示的提示文字" }, { name: link, hint: "点击图片后跳转的网址" }, { name: caption, hint: "说明文字：直接显示在图片下方的图注" }] }
@@ -160,6 +167,7 @@ singletons:
 
   - name: sleep
     label: Sleep records
+    icon: bedtime
     file: src/_data/sleep.csv
     format: raw
     fields:
@@ -172,7 +180,8 @@ singletons:
         
   - name: doodles
     label: Doodles
-    file: src/doodles.md
+    icon: draw
+    file: src/pages/doodles.md
     # 子文件夹
     media_folder: /src/media/doodles
     public_folder: /media/doodles

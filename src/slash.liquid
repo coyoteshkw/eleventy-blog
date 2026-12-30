@@ -1,0 +1,19 @@
+---
+title: Slash Pages
+layout: layouts/base.liquid
+eleventyNavigation:
+  key: Slash
+  order: 8
+---
+
+<h1>Slash Pages</h1>
+<ul>
+  {% for item in collections.slashPages %}
+    <li>
+      <a href="{{ item.url | url }}">/{{ item.fileSlug }}</a>
+      {% if item.data.description %}
+        <span>— {{ item.data.description }}</span>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>

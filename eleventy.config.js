@@ -307,6 +307,20 @@ export default function (eleventyConfig) {
     });
     return map;
   });
+  
+  // slash pages可以获取的页面信息
+  eleventyConfig.addCollection("slashPages", (collectionApi) => {
+    return collectionApi
+      .getFilteredByGlob("src/pages/*.md")
+      .sort((a, b) => {
+        const aOrder = a.data.order ?? Number.POSITIVE_INFINITY;
+        const bOrder = b.data.order ?? Number.POSITIVE_INFINITY;
+        if (aOrder !== bOrder) return aOrder - bOrder;
+        return (a.data.title || a.fileSlug).localeCompare(
+          b.data.title || b.fileSlug
+        );
+      });
+  });
 
   // Register the RSS/Atom feed plugin
   eleventyConfig.addPlugin(feedPlugin, {

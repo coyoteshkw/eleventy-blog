@@ -7,5 +7,24 @@
   </head>
   <body>
     <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+    <script>
+      CMS.registerEditorComponent({
+        id: 'video-file',
+        label: 'Video',
+        icon: 'movie',
+        fields: [
+          {
+            name: 'src',
+            label: 'Video',
+            widget: 'video', // 复用 video widget 的上传/选择功能
+          },
+        ],
+        // 将组件内容存储为 HTML <video> 标签，这在大多数 Markdown 解析器中是有效的
+        pattern: /<video src="(?<src>.*?)" controls><\/video>/,
+        fromBlock: (match) => match.groups,
+        toBlock: ({ src }) => `<video src="${src}" controls></video>`,
+        toPreview: ({ src }) => `<video src="${src}" controls></video>`,
+      });
+    </script>
   </body>
 </html>

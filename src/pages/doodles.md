@@ -1,6 +1,6 @@
 ---
 title: Doodles
-description: 非专业，纯画着玩的，大多是临摹。如果你看见下面一片白，那就是网络不好，因为这些图片大多只有20kb 💃
+description: 我的各种潦草小画，也包括临摹
 images:
   - src: /media/doodles/20261228-73b4a7010c56.webp
     alt: ''
@@ -194,7 +194,7 @@ layout: layouts/base.liquid
 
 <!-- 最好用sveltia写 -->
 <h1>{{ title }}</h1>
-<p>{{ description }}</p>
+<p>非专业，纯画着玩的，大多是临摹。如果你看见下面一片白，那就是网络不好，因为这些图片大多只有20kb 💃</p>
 
 <article>
 <p>
