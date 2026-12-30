@@ -201,3 +201,4 @@ singletons:
           - { name: alt, widget: string, use_ai: true }
           - { name: caption, widget: string, hint: "直接显示在图片下方的图注" }
       - { label: Body, name: body, widget: richtext, image_fields: [src, { name: alt, widget: string, use_ai: true }, { name: caption, hint: "直接显示在图片下方的图注" }] }
+      
