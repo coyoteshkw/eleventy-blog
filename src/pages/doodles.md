@@ -2,6 +2,7 @@
 title: Doodles
 description: 我的各种潦草小画，也包括临摹
 images:
+  - src: /media/doodles/20261231-46bca3c8e67d.webp
   - src: /media/doodles/20261228-73b4a7010c56.webp
     caption: 一份礼物
   - src: /media/doodles/20261228-c3b5c9290275.webp
