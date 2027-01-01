@@ -21,6 +21,16 @@ jobs:
           node-version: 26
           # 如果想加速依赖安装，可以启用缓存（但有博主反馈有时不启用反而更快）
           cache: 'pnpm'
+        
+      - name: Restore eleventy-fetch cache
+        id: cache-eleventy
+        uses: actions/cache@v6
+        with:
+          path: .cache
+          key: eleventy-cache-${{ runner.os }}-${{ github.ref_name }}-${{ hashFiles('eleventy.config.*', 'pnpm-lock.yaml') }}
+          restore-keys: |
+            eleventy-cache-${{ runner.os }}-${{ github.ref_name }}-
+            eleventy-cache-${{ runner.os }}-
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile # 使用 --frozen-lockfile 确保依赖版本一致
