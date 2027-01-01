@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
   <head>
     <meta charset="utf-8" />
@@ -9,14 +9,14 @@
     <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
     <script>
       CMS.registerEditorComponent({
-        id: 'video-file',
-        label: 'Video',
-        icon: 'movie',
+        id: "video-file",
+        label: "Video",
+        icon: "movie",
         fields: [
           {
-            name: 'src',
-            label: 'Video',
-            widget: 'video', // 复用 video widget 的上传/选择功能
+            name: "src",
+            label: "Video",
+            widget: "video", // 复用 video widget 的上传/选择功能
           },
         ],
         // 将组件内容存储为 HTML <video> 标签，这在大多数 Markdown 解析器中是有效的
@@ -24,6 +24,286 @@
         fromBlock: (match) => match.groups,
         toBlock: ({ src }) => `<video src="${src}" controls></video>`,
         toPreview: ({ src }) => `<video src="${src}" controls></video>`,
+      });
+
+      // ===== 定义成对出现的 Liquid 标签 =====
+      // 目前只有 collapse 是成对标签；spoiler 是自闭合标签
+      const PAIRED_TAGS = ["collapse"];
+
+      // 通用 Liquid 标签正则：
+      //   - 使用 sticky 标志 /y，配合 lastIndex 从指定位置精确匹配
+      //   - 标签名用 [\w-]+（支持连字符，如 my-tag）
+      //   - 参数部分用 [\s\S]*? 以便跨行匹配（collapse 的内容可能含换行）
+      //   - 惰性匹配到第一个 %} 为止
+      const LIQUID_TAG = /\{%\s*([\w-]+)([\s\S]*?)%\}/y;
+
+      CMS.registerEditorSyntax("eleventy-liquid", {
+        label: "Eleventy Liquid",
+        startCharacters: "{",
+        escapeCharacters: "{",
+        allowSplitTags: true,
+
+        readToken: (text, index) => {
+          // 1) 不是以 {% 开头，此处没有语法代码
+          //    返回 null 表示“这里没有 token”，编辑流程继续正常处理普通文本
+          if (!text.startsWith("{%", index)) {
+            return null;
+          }
+
+          // 2) 尝试匹配完整的 {% ... %}
+          LIQUID_TAG.lastIndex = index;
+          const match = LIQUID_TAG.exec(text);
+
+          // 关键修正：匹配失败时返回 null（而非 undefined）
+          //   null      → 这里没有可识别的语法代码，把 {% 当作普通文本处理，
+          //               富文本模式保持启用
+          //   undefined → 语义是“语法无法读取”，会强制关闭该字段的富文本模式
+          //               这正是之前预览不生效、编辑器退回 Raw 模式的根因
+          if (!match) {
+            return null;
+          }
+
+          let [, name, rest] = match;
+          let isClose = false;
+
+          // 3) 识别结束标签：仅当 xxx 确实是 PAIRED_TAGS 中某个成对标签时，
+          //    才把 endxxx 当作 close 处理，避免误伤名字以 end 开头的普通标签
+          if (name.startsWith("end") && PAIRED_TAGS.includes(name.slice(3))) {
+            isClose = true;
+            name = name.slice(3); // 去掉 "end" 前缀，还原真实标签名
+          }
+
+          // 4) 判断标签种类：close / open（成对开始） / self-closing（自闭合）
+          const kind = isClose
+            ? "close"
+            : PAIRED_TAGS.includes(name)
+              ? "open"
+              : "self-closing";
+
+          // 5) 返回 token，编辑器据此把整段 {% ... %} 锁定为源码块
+          return {
+            type: "tag",
+            start: index,
+            end: index + match[0].length,
+            name,
+            kind,
+          };
+        },
+
+        // 用于在编辑器需要重建标签骨架时提供一个基础字符串，
+        // 具体参数由对应组件的 toBlock 填充
+        formatTag: (name, kind) => {
+          if (kind === "close") {
+            return `{% end${name} %}`;
+          }
+          return `{% ${name} %}`;
+        },
+      });
+
+      // admin/custom-components.js
+
+      CMS.registerEditorComponent({
+        id: "spoiler",
+        label: "Spoiler",
+        icon: "visibility_off",
+        mode: "inline",
+        pattern: /\{%\s*spoiler\s+"(?<text>.*?)"\s*%\}/,
+        fields: [{ name: "text", label: "隐藏文本", widget: "string" }],
+        fromBlock: ({ groups: { text } = {} }) => ({ text: text || "" }),
+        toBlock: ({ text = "" }) => `{% spoiler "${text}" %}`,
+        toPreview: ({ text = "" }) =>
+          `<span style="background:#eee;padding:2px 6px;border-radius:3px;">${text}</span>`,
+      });
+
+      CMS.registerEditorComponent({
+        id: "collapse",
+        label: "Collapse",
+        icon: "expand_more",
+        pattern:
+          /\{%\s*collapse\s+"(?<summary>[\s\S]*?)"\s*%\}(?<content>[\s\S]*?)\{%\s*endcollapse\s*%\}/,
+        fields: [
+          {
+            name: "summary",
+            label: "折叠标题",
+            widget: "string",
+            default: "点击展开",
+          },
+          { name: "content", label: "内容", widget: "markdown" },
+        ],
+        fromBlock: ({ groups: { summary, content } = {} }) => ({
+          summary: summary || "点击展开",
+          content: content || "",
+        }),
+        toBlock: ({ summary = "点击展开", content = "" }) =>
+          `{% collapse "${summary}" %}\n\n${content}\n\n{% endcollapse %}`,
+        toPreview: ({ summary = "点击展开", content = "" }) =>
+          `<details><summary>${summary}</summary><div>${content}</div></details>`,
+      });
+
+      CMS.registerEditorComponent({
+        id: "github",
+        label: "GitHub Repo",
+        icon: "code",
+        pattern: /\{%\s*github\s+"(?<repo>.*?)"\s*%\}/,
+        fromBlock: (match) => ({ repo: match.groups?.repo || "" }),
+        fields: [
+          { name: "repo", label: "仓库 (owner/repo)", widget: "string" },
+        ],
+        toBlock: ({ repo = "" }) => `{% github "${repo}" %}`,
+        toPreview: ({ repo = "" }) => {
+          const div = document.createElement("div");
+          // 块级元素，样式完全可控，不会被 DOMPurify 清洗
+          div.style.cssText = `
+      display: block;
+      margin: 0.75em 0;
+      padding: 0.75em 1em;
+      background: transparent;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 0.9em;
+    `;
+          div.textContent = `📦 GitHub: ${repo}`;
+          return div;
+        },
+      });
+
+      CMS.registerEditorComponent({
+        id: "obsidian-callout",
+        label: "Callout (Obsidian)",
+        icon: "info",
+
+        // 匹配 > [!Type][-+] 标题
+        // 以及后续所有以 > 开头的行（内容可能包含多行）
+        pattern:
+          />[ \t]*\[!(?<type>[\w-]+)\](?<fold>[-+]?)(?:[ \t]+(?<title>[^\r\n]*))?(?:\r?\n(?<content>(?:>\s*.*(?:\r?\n|$))*))?/m,
+
+        fromBlock: (match) => {
+          const {
+            type = "note",
+            fold = "",
+            title = "",
+            content = "",
+          } = match.groups || {};
+          const cleanContent = content
+            .split(/\r?\n/)
+            .map((line) => line.replace(/^>\s?/, ""))
+            .join("\n")
+            .trim();
+          return {
+            type: type.toLowerCase(),
+            fold,
+            title: title.trim(),
+            content: cleanContent,
+          };
+        },
+
+        fields: [
+          {
+            name: "type",
+            label: "类型",
+            widget: "select",
+            options: [
+              "note",
+              "info",
+              "tip",
+              "warning",
+              "danger",
+              "faq",
+              "question",
+              "example",
+              "quote",
+            ],
+            default: "note",
+          },
+          {
+            name: "fold",
+            label: "折叠状态",
+            widget: "select",
+            options: [
+              { label: "不折叠", value: "" },
+              { label: "默认折叠 (-)", value: "-" },
+              { label: "默认展开 (+)", value: "+" },
+            ],
+            default: "",
+          },
+          {
+            name: "title",
+            label: "标题（留空则使用类型名）",
+            widget: "string",
+            required: false,
+          },
+          {
+            name: "content",
+            label: "内容（支持 Markdown）",
+            widget: "markdown",
+          },
+        ],
+
+        toBlock: ({ type = "note", fold = "", title = "", content = "" }) => {
+          const header = `> [!${type}]${fold}${title ? " " + title : ""}`;
+          const body = (content || "")
+            .split("\n")
+            .map((line) => `> ${line}`)
+            .join("\n");
+          return body ? `${header}\n${body}` : header;
+        },
+
+        // 返回 DOM 元素，保留块级布局与内联样式，不被 DOMPurify 清洗
+        toPreview: ({ type = "note", fold = "", title = "", content = "" }) => {
+          const colors = {
+            note: "#448aff",
+            info: "#00b0ff",
+            tip: "#00bfa5",
+            warning: "#ff9100",
+            danger: "#ff5252",
+            faq: "#7c4dff",
+            question: "#7c4dff",
+            example: "#7c4dff",
+            quote: "#9e9e9e",
+          };
+          const color = colors[type] || colors.note;
+
+          const wrapper = document.createElement("div");
+          wrapper.style.cssText = `
+      display: block;
+      margin: 0.75em 0;
+      border-left: 4px solid ${color};
+      background: transparent;
+      border-radius: 0 4px 4px 0;
+      overflow: hidden;
+    `;
+
+          const header = document.createElement("div");
+          header.style.cssText = `
+      padding: 0.5em 0.75em;
+      font-weight: 600;
+      color: ${color};
+      background: rgba(0,0,0,0.02);
+      display: flex;
+      align-items: center;
+      gap: 0.5em;
+    `;
+          header.textContent =
+            title || type.charAt(0).toUpperCase() + type.slice(1);
+          if (fold) {
+            const foldIcon = document.createElement("span");
+            foldIcon.textContent = fold === "-" ? "▶" : "▼";
+            foldIcon.style.cssText = "font-size: 0.8em; opacity: 0.7;";
+            header.prepend(foldIcon);
+          }
+
+          const bodyEl = document.createElement("div");
+          bodyEl.style.cssText = `
+      padding: 0.5em 0.75em;
+      border-top: 1px solid rgba(0,0,0,0.06);
+    `;
+          // 注意：这里仅作纯文本预览；若要渲染 Markdown，需调用 CMS.renderRichText()
+          bodyEl.textContent = content || "(空)";
+
+          wrapper.append(header, bodyEl);
+          return wrapper;
+        },
       });
     </script>
   </body>

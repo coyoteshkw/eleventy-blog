@@ -16,6 +16,7 @@ import { anchorSlugify, tocFilter } from './src/filters/toc.js';
 import normalizeSveltiaImageSrc from './src/filters/gallery-path-fix.js';
 import markdownItPanguPro from "markdown-it-pangu-pro";
 import markdownItAttrs from "markdown-it-attrs";
+// import sveltiaCMS from '@sveltia/cms-eleventy';
 
 
 export default function (eleventyConfig) {
@@ -54,6 +55,9 @@ export default function (eleventyConfig) {
   });
   
   eleventyConfig.addPlugin(eleventyNavigationPlugin);
+  // eleventyConfig.addPlugin(sveltiaCMS, {
+  //   adminPath: '/cms'
+  // });
 
   // 告诉11ty不处理以下文件，直接放入编译结果中
   eleventyConfig.addPassthroughCopy("src/css");
@@ -165,6 +169,7 @@ export default function (eleventyConfig) {
   
   // 行内折叠块 用法：{% collapse "折叠标题"} 内容 {% endcollapse %}
   eleventyConfig.addPairedShortcode("collapse", function(content, summaryText = "点击展开") {
+    const formattedContent = `\n\n${content.trim()}\n\n`;
     // 这里返回生成的 HTML 结构
     return `
 <details class="collapsible">
@@ -178,7 +183,7 @@ export default function (eleventyConfig) {
     </span>
   </summary>
   <div class="content">
-    ${content}
+    ${formattedContent}
   </div>
 </details>
     `;

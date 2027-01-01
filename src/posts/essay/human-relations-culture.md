@@ -1,14 +1,11 @@
 ---
 title: 我不喜欢人情文化
-description: ''
 date: 2026-12-28T17:57:00+08:00
-modified: ''
-tags: []
+modified: 2027-01-01T17:49:06+08:00
 featured: false
 draft: true
 category:
   - 随笔
-keywords: ''
 ---
 
 礼尚往来是一种美德，然而我只想这种“美德”永远不要出现在我的忙碌清单上

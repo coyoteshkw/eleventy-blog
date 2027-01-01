@@ -35,6 +35,7 @@
     "@11ty/eleventy-plugin-rss": "^3.1.0",
     "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
     "@mdit/plugin-img-lazyload": "^1.1.5",
+    "@sveltia/cms-eleventy": "^0.1.1",
     "@zachleat/snow-fall": "^2.0.0",
     "markdown-it-admonitions": "^0.3.1",
     "markdown-it-anchor": "^10.1.0",

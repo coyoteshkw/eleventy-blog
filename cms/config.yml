@@ -9,6 +9,31 @@ output:
   # 空的可选字段不写入 front matter, auto_now不受此影响
   omit_empty_optional_fields: true
 
+# editor:
+  # live_preview: true
+  
+# 保护短代码在富文本编辑器中不会转义
+# 在富文本编辑器的raw模式下仍可以正常添加和修改
+# 似乎如果通过pattern捕捉和修改内容，不会导致错误转义
+field_defaults:
+  richtext:
+    format: eleventy-liquid
+    buttons:
+      # 行内格式按钮
+      - bold
+      - italic
+      - strikethrough
+      - code
+      - link
+      # 块级按钮：它们会出现在块类型选择器中，但在这里列出是启用它们的方式
+      - heading-one
+      - heading-two
+      - heading-three
+      - bulleted-list
+      - numbered-list
+      - task-list      # 显式启用的任务列表按钮
+      - quote
+    
 media_folder: /src/media
 public_folder: /media
 media_libraries:
@@ -30,6 +55,7 @@ collections:
     label: Posts
     label_singular: Post
     folder: /src/posts
+    # preview_path: /posts/{{slug}}
     # 可排序的属性
     sortable_fields:
       fields: [title, date, tags, draft]  # 允许用户手动排序的字段
@@ -81,7 +107,7 @@ collections:
       - { label: Draft, name: draft, widget: boolean, default: false }
       - { label: Category, name: category, widget: select, multiple: true, required: false, options: [随笔, 游戏, 折腾, 技术笔记] }
       - { label: Keywords, name: keywords, widget: string, required: false, hint: "用空格或逗号分隔，例如：a b c" }
-      - { label: Body, name: body, widget: richtext, image_fields: [src, { name: alt, widget: string, use_ai: true }, { name: caption, hint: "直接显示在图片下方的图注" }] }
+      - { label: Body, name: body, widget: richtext, format: eleventy-liquid, image_fields: [src, { name: alt, widget: string, use_ai: true }, { name: caption, hint: "直接显示在图片下方的图注" }] }
       # - label: Body
       #   name: body
       #   widget: richtext
